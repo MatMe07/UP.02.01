@@ -27,7 +27,7 @@ namespace UP._02._01.Pages
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new CatalogProductsPage(false));
+            NavigationService.Navigate(new CatalogProductsPage());
         }
 
         private void btnLogin_Click(object sender, RoutedEventArgs e)
@@ -46,7 +46,7 @@ namespace UP._02._01.Pages
             }
             MessageBoxHelper.MessInformation("Вы успешно вошли в систему");
             UserData.User = user;
-            NavigationService.Navigate(new CatalogProductsPage(false));
+            NavigationService.Navigate(new CatalogProductsPage());
 
         }
     }

@@ -72,19 +72,11 @@ namespace UP._02._01.Pages
                 OnPropertyChanged(nameof(FiltText));
             }
         }
-        public CatalogProductsPage(bool isAuth)
+        public CatalogProductsPage()
         {
             DataContext = this;
             InitializeComponent();
-            IsAuth = isAuth; 
-            if (!IsAuth)
-            {
-                stckPanelPoisk.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                stckPanelPoisk.Visibility = Visibility.Hidden;
-            }
+
 
             SortingLst = new List<string> {
                 "Все",
@@ -192,12 +184,17 @@ namespace UP._02._01.Pages
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            
+            //if (UserData.IsAuth)
+            //{
+                btnOrder.Visibility = UserData.IsAuth && UserData.User.RoleId != 1 ? Visibility.Visible : Visibility.Collapsed;
+                txtUserName.Visibility = UserData.IsAuth ? Visibility.Visible : Visibility.Collapsed;
+                txtUserName.Text = UserData.User?.FIO ?? "";
+            //}
             RefreshData();
 
-            btnBack.Visibility =  UserData.IsAuth ? Visibility.Collapsed : Visibility.Visible;
+            //btnBack.Visibility =  UserData.IsAuth ? Visibility.Collapsed : Visibility.Visible;
             btnCreateProuduct.Visibility =  UserData.User?.IsAdmin ?? false ? Visibility.Visible : Visibility.Collapsed;
-            stckPanelPoisk.Visibility = (UserData.User?.RoleId != 1 ) ? Visibility.Visible : Visibility.Collapsed;
+            stckPanelPoisk.Visibility = (UserData.IsAuth && UserData.User?.RoleId != 1 ) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void ListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -215,6 +212,8 @@ namespace UP._02._01.Pages
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            UserData.User = null;
+
             NavigationService.GoBack();
         }
 
@@ -227,6 +226,11 @@ namespace UP._02._01.Pages
 
                 RefreshData();
             }
+        }
+
+        private void btnOrder_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OrderPage());
         }
     }
 }

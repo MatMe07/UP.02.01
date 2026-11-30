@@ -26,19 +26,8 @@ namespace UP._02._01
             InitializeComponent();
         }
 
-        private void Frame_Navigated(object sender, NavigationEventArgs e)
-        {
-            if (UserData.IsAuth)
-            {
-                btnOrder.Visibility =  UserData.User.RoleId != 1 ? Visibility.Visible : Visibility.Collapsed;
-                txtUserName.Visibility = Visibility.Visible;
-                txtUserName.Text = UserData.User.FIO;
-            }
-        }
 
-        private void btnOrder_Click(object sender, RoutedEventArgs e)
-        {
-            mainFrame.NavigationService.Navigate(new OrderPage());
-        }
+
+
     }
 }
