@@ -4,8 +4,10 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:UP._02._01"
+      xmlns:localD="clr-namespace:UP._02._01.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
+      d:DataContext="{d:DesignInstance Type=localD:CatalogProductsPage}"
       Title="CatalogProductsPage" Loaded="Page_Loaded" >
     <Page.Resources>
         <local:BoolVisibleConverter x:Key="boolVisibleConverter"/>
@@ -21,13 +23,13 @@
             <RowDefinition />
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal">
-            <Button Content="Назад" Padding="10 0" HorizontalAlignment="Left" x:Name="btnBack"  Click="Button_Click"/>
+            <Button Content="Выйти" Padding="10 0" HorizontalAlignment="Left" x:Name="btnBack"  Click="Button_Click"/>
             <Button Content="Заказы" x:Name="btnOrder"  Visibility="Collapsed" 
                     HorizontalAlignment="Left" Padding="10 0" Margin="10 0"
                     Click="btnOrder_Click"/>
         </StackPanel>
         
-        <TextBlock Text="USER" x:Name="txtUserName" Visibility="Collapsed" Grid.Column="1" HorizontalAlignment="Right" Margin="10 5"/>
+        <!--<TextBlock Text="USER" x:Name="txtUserName" Visibility="Collapsed" Grid.Column="1" HorizontalAlignment="Right" Margin="10 5"/>-->
             
 
         <StackPanel Grid.ColumnSpan="2" Grid.Row="1" Orientation="Horizontal" x:Name="stckPanelPoisk" Margin="0 0 0 10">
@@ -40,11 +42,9 @@
             </StackPanel>
             <StackPanel>
                 <TextBlock Text="Фильтровать" />
-
                 <ComboBox Width="130" x:Name="comboFilt" SelectedItem="{Binding FiltText}"/>
-                
             </StackPanel>
-            <Button Content="Добавить продукт" x:Name="btnCreateProuduct" Padding="10 5" Margin="10 0" VerticalAlignment="Bottom" Click="btnCreateProuduct_Click"/>
+            <Button Content="Добавить продукт" x:Name="btnCreateProuduct" Padding="10 2" Margin="10 0" VerticalAlignment="Bottom" Click="btnCreateProuduct_Click"/>
         </StackPanel>
         <ListBox Margin="0 10" Grid.ColumnSpan="2" Grid.Row="2"  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  ItemsSource="{Binding Products}" HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="ListBox_MouseDoubleClick">
@@ -83,10 +83,10 @@
                             <TextBlock Text="{Binding Deskription}" Grid.Row="1" Grid.Column="1" TextWrapping="Wrap"/>
 
                             <TextBlock Text="Производитель:" Grid.Row="2"/>
-                            <TextBlock Text="{Binding Supplier.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="2" Grid.Column="1"/>
+                            <TextBlock Text="{Binding Manufacturer.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="2" Grid.Column="1"/>
 
                             <TextBlock Text="Поставщик:" Grid.Row="3"/>
-                            <TextBlock Text="{Binding Manufacturer.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Grid.Column="1"/>
+                            <TextBlock Text="{Binding Supplier.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Grid.Column="1"/>
 
                             <TextBlock Text="Цена:" Grid.Row="4"/>
                             <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
@@ -119,11 +119,9 @@
                         </Grid>
 
                         <Border Grid.Column="2" BorderThickness="1" BorderBrush="Black" Padding="10">
-                            
-                            <TextBlock HorizontalAlignment="Center" Text="{Binding Discount, StringFormat='\{0} %'}"
-                                   
-                                       VerticalAlignment="Center" FontWeight="Black" FontSize="20">
 
+                            <TextBlock HorizontalAlignment="Center" Text="{Binding Discount, StringFormat='\{0} %'}"
+                                       VerticalAlignment="Center" FontWeight="Black" FontSize="20">
                             </TextBlock>
                         </Border>
                         <Grid.Style>

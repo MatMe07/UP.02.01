@@ -80,12 +80,12 @@ namespace UP._02._01.Pages
 
             SortingLst = new List<string> {
                 "Все",
-                "По возрастанию по количеству на складе",
-                "По убыванию по количеству на складе",
-                "По возрастанию по цене",
-                "По убыванию по цене",
-                "По возрастанию по скидке",
-                "По убыванию по скидке",
+                "По возрастанию количества на складе",
+                "По убыванию количества на складе",
+                "По возрастанию цены",
+                "По убыванию цены",
+                "По возрастанию скидки",
+                "По убыванию скидки",
             };
             comboSort.ItemsSource = SortingLst;
 
@@ -113,26 +113,26 @@ namespace UP._02._01.Pages
             );
             switch (SortText)
             {
-                case "По возрастанию по количеству на складе":
+                case "По возрастанию количества на складе":
                     lstProduct = lstProduct.OrderBy(p => p.Count);
                     break;
-                case "По убыванию по количеству на складе" :
+                case "По убыванию количества на складе":
                     lstProduct = lstProduct.OrderByDescending(p => p.Count);
 
                     break;
-                case "По возрастанию по цене" :
+                case "По возрастанию цены":
                     lstProduct = lstProduct.OrderBy(p => p.totalPrice);
 
                     break;
-                case "По убыванию по цене" :
+                case "По убыванию цены":
                     lstProduct = lstProduct.OrderByDescending(p => p.totalPrice);
 
                     break;
-                case "По возрастанию по скидке" :
+                case "По возрастанию скидки":
                     lstProduct = lstProduct.OrderBy(p => p.Discount);
 
                     break;
-                case "По убыванию по скидке" :
+                case "По убыванию скидки":
                     lstProduct = lstProduct.OrderByDescending(p => p.Discount);
 
                     break;
@@ -180,15 +180,14 @@ namespace UP._02._01.Pages
             {
                 Products.Add(product);
             }
+            Sorting();
         }
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             //if (UserData.IsAuth)
             //{
-                btnOrder.Visibility = UserData.IsAuth && UserData.User.RoleId != 1 ? Visibility.Visible : Visibility.Collapsed;
-                txtUserName.Visibility = UserData.IsAuth ? Visibility.Visible : Visibility.Collapsed;
-                txtUserName.Text = UserData.User?.FIO ?? "";
+            btnOrder.Visibility = UserData.IsAuth && UserData.User.RoleId != 1 ? Visibility.Visible : Visibility.Collapsed;
             //}
             RefreshData();
 

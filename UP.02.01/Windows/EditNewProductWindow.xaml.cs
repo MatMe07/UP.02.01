@@ -146,10 +146,13 @@ namespace UP._02._01.Windows
                 {
                     MessageBoxHelper.MessError("Продукт не удален");
                     DialogResult = false;
-                    return;
+                    Close();
+
                 }
                 MessageBoxHelper.MessInformation("Продукт успешно удален" );
                 DialogResult = true;
+                Close();
+
             }
 
         }
@@ -191,6 +194,8 @@ namespace UP._02._01.Windows
             MessageBoxHelper.MessInformation(!isNew ? "Все изменения успешно сохранены": "Продукт успешно создан");
             DialogResult = true;
             //Close();
+            return;
+
         }
 
         private void Window_Error(object sender, ValidationErrorEventArgs e)
@@ -223,7 +228,7 @@ namespace UP._02._01.Windows
             {
                 //this.Close();
                 DialogResult = false;
-                //Close();
+                Close();
             }
             if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
             {
@@ -240,7 +245,7 @@ namespace UP._02._01.Windows
                 Product.CoverPath= origProduct.CoverPath;
                 DialogResult = true;
 
-                //this.Close();
+                this.Close();
             }
 
             //this.Close();

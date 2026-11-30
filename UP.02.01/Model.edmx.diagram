@@ -21,6 +21,9 @@
         <AssociationConnector Association="PunktVidachiModel.FK_Products_ProductsCategory" ManuallyRouted="false" />
         <AssociationConnector Association="PunktVidachiModel.FK_Products_Suppliers" ManuallyRouted="false" />
         <AssociationConnector Association="PunktVidachiModel.FK_Users_Roles" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="PunktVidachiModel.ProductsOrder" Width="1.5" PointX="12.5" PointY="3.375" />
+        <AssociationConnector Association="PunktVidachiModel.FK_ProductsOrders_Orders" />
+        <AssociationConnector Association="PunktVidachiModel.FK_ProductsOrders_Products" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

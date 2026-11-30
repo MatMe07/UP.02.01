@@ -72,6 +72,8 @@ namespace UP._02._01.Windows
                 //this.Close();
                 DialogResult = false;
                 //Close();
+                return;
+
             }
             if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
             {
@@ -81,14 +83,15 @@ namespace UP._02._01.Windows
                 Order.CodeOptaining = _OldOrder.CodeOptaining ;
                 Order.OrderStatus = _OldOrder.OrderStatus;
                 DialogResult = true;
+                return;
+
             }
         }
         private bool CheckField()
         {
             if (string.IsNullOrWhiteSpace(Order.Articule) ||
                 Order.PickupPoint == null ||
-                Order.OrderStatus == null ||
-                Order.CodeOptaining == 0 )
+                Order.OrderStatus == null )
                 return false;
             return true;
         }
@@ -100,11 +103,18 @@ namespace UP._02._01.Windows
                 var result = MessageBoxHelper.MessQuestion("Вы дейстительно хотите удалить заказ?");
                 if (result)
                 {
+                    foreach(var ProdOrder in Order.ProductsOrders)
+                    {
+                        Core.context.ProductsOrders.Remove(ProdOrder);
+
+                    }
+                    Core.context.SaveChanges();
                     Core.context.Orders.Remove(Order);
                     Core.context.SaveChanges();
 
                     MessageBoxHelper.MessInformation("Заказ успешно удален");
                     DialogResult = true;
+                    return;
                 }
             }
             catch(Exception ex)
@@ -124,6 +134,11 @@ namespace UP._02._01.Windows
 
             try
             {
+                if (isNew)
+                {
+                    Order.ClientId = 1;
+                    Order.CodeOptaining = Core.context.Orders.OrderByDescending(o => o.CodeOptaining).FirstOrDefault().CodeOptaining + 1;
+                }
                 Core.context.Orders.AddOrUpdate(Order);
                 Core.context.SaveChanges();
             }
@@ -135,6 +150,8 @@ namespace UP._02._01.Windows
 
             MessageBoxHelper.MessInformation(!isNew ? "Все изменения успешно сохранены" : "Заказ успешно создан");
             DialogResult = true;
+            return;
+
         }
     }
 }

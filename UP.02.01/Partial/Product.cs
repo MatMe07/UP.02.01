@@ -11,12 +11,14 @@ namespace UP._02._01
 {
     public partial class Product 
     {
-        private string _coverPathImg = "\\images\\picture.png";
+        private string _coverPathImg = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", "picture.png");
         public string CoverPathImg
         {
             get
             {
-                return CoverPath == null ? _coverPathImg : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", CoverPath);
+                var covPath = CoverPath == null ? _coverPathImg : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", CoverPath);
+
+                return File.Exists(covPath) ? covPath : _coverPathImg;
             }
             set
             {
@@ -24,7 +26,7 @@ namespace UP._02._01
             }
         }
 
-        public bool IsDiscountBig => Count > 0 && Discount > 15;
+        public bool IsDiscountBig => Count > 0 && Discount >= 15;
 
         private bool _isActive = true;
         public bool IsActive
