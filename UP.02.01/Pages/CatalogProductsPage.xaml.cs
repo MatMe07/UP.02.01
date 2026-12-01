@@ -200,12 +200,9 @@ namespace UP._02._01.Pages
         {
             if (!UserData.User?.IsAdmin??true) return;
             Product product = (sender as ListBox).SelectedItem as  Product;
-            var window = new EditNewProductWindow(product);
-            var rShd = window.ShowDialog();
-            if (rShd.Value)
-            {
-                RefreshData();
-            }
+
+            var page = new EditNewProductPage(product);
+            NavigationService.Navigate(page);
 
         }
 
@@ -218,13 +215,9 @@ namespace UP._02._01.Pages
 
         private void btnCreateProuduct_Click(object sender, RoutedEventArgs e)
         {
-            var window = new EditNewProductWindow();
-            var rShd = window.ShowDialog();
-            if (rShd.Value)
-            {
+            var page = new EditNewProductPage();
+            NavigationService.Navigate(page);
 
-                RefreshData();
-            }
         }
 
         private void btnOrder_Click(object sender, RoutedEventArgs e)

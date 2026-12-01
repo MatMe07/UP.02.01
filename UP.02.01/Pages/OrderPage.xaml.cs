@@ -28,7 +28,6 @@ namespace UP._02._01.Pages
         {
             InitializeComponent();
             DataContext = this;
-            RefreshData();
             btnCreateOrder.Visibility = UserData.User?.IsAdmin ?? true ? Visibility.Visible : Visibility.Collapsed;
         }
 
@@ -52,24 +51,21 @@ namespace UP._02._01.Pages
             if (UserData.User?.RoleId == 2) return;
             Order order = (sender as ListBox).SelectedItem as Order;
 
-            var window = new EditNewOrderWindow(order);
-            var rShd = window.ShowDialog();
-            if (rShd.Value)
-            {
-
-                RefreshData();
-            }
+            var page = new EditNewOrderPage(order);
+            NavigationService.Navigate(page);
         }
 
         private void btnAddOrder_Click(object sender, RoutedEventArgs e)
         {
-            var window = new EditNewOrderWindow();
-            var rShd = window.ShowDialog();
-            if (rShd.Value)
-            {
 
-                RefreshData();
-            }
+            var page = new EditNewOrderPage();
+            NavigationService.Navigate(page);
+        }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            RefreshData();
+
         }
     }
 }

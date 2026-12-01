@@ -1,31 +1,21 @@
-﻿
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Data.Entity.Migrations;
-using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-//using System.Windows.Shapes;
 
-namespace UP._02._01.Windows
+namespace UP._02._01.Pages
 {
     /// <summary>
-    /// Логика взаимодействия для EditNewProductWindow.xaml
+    /// Логика взаимодействия для EditNewProductPage.xaml
     /// </summary>
-    public partial class EditNewProductWindow : Window, INotifyPropertyChanged
+    public partial class EditNewProductPage : Page, INotifyPropertyChanged
     {
         private Product _product;
         public Product Product
@@ -42,7 +32,7 @@ namespace UP._02._01.Windows
 
         public ObservableCollection<ProductsCategory> productsCategories { get; } = new ObservableCollection<ProductsCategory>();
         public List<Supplier> Suppliers { get; set; }
-        public List<Manufacturer> Manufactureres { get; set; } 
+        public List<Manufacturer> Manufactureres { get; set; }
         private bool isNew = true;
         private string pathDirectory;
 
@@ -56,7 +46,7 @@ namespace UP._02._01.Windows
                 OnPropertyChanged(nameof(CoverPath));
             }
         }
-        public EditNewProductWindow(Product product = null)
+        public EditNewProductPage(Product product = null)
         {
             isNew = product == null;
             if (product == null) product = new Product();
@@ -96,7 +86,10 @@ namespace UP._02._01.Windows
         {
             e.Handled = !char.IsDigit(e.Text[0]);
         }
-
+        private void NavigateBack()
+        {
+            NavigationService.GoBack();
+        }
         private void SaveImg()
         {
             //var filePath = Product.CoverPath;
@@ -124,7 +117,7 @@ namespace UP._02._01.Windows
                 var fileInfo = new FileInfo(filePath);
 
                 CoverPath = filePath;
-                
+
                 Product.CoverPath = Path.GetFileName(filePath);
                 OnPropertyChanged(nameof(Product));
             }
@@ -133,7 +126,7 @@ namespace UP._02._01.Windows
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
-            var result = MessageBoxHelper.MessQuestion("Вы дейстительно хотите удалить продукт?" );
+            var result = MessageBoxHelper.MessQuestion("Вы дейстительно хотите удалить продукт?");
             if (result)
             {
                 //Product.IsActive = false;
@@ -142,16 +135,14 @@ namespace UP._02._01.Windows
                     Core.context.Products.Remove(Product);
                     Core.context.SaveChanges();
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     MessageBoxHelper.MessError("Продукт не удален");
-                    DialogResult = false;
-                    Close();
+                    NavigateBack();
 
                 }
-                MessageBoxHelper.MessInformation("Продукт успешно удален" );
-                DialogResult = true;
-                Close();
+                MessageBoxHelper.MessInformation("Продукт успешно удален");
+                NavigateBack();
 
             }
 
@@ -159,13 +150,13 @@ namespace UP._02._01.Windows
 
         private bool CheckField()
         {
-            if (string.IsNullOrWhiteSpace(Product.Name) || 
-                string.IsNullOrWhiteSpace(Product.Deskription) || 
-                string.IsNullOrWhiteSpace(Product.UnitOfMeasures) || 
-                Product.ProductsCategory == null || 
-                Product.Supplier == null || 
-                Product.Manufacturer == null || 
-                Product.Prise == 0 )
+            if (string.IsNullOrWhiteSpace(Product.Name) ||
+                string.IsNullOrWhiteSpace(Product.Deskription) ||
+                string.IsNullOrWhiteSpace(Product.UnitOfMeasures) ||
+                Product.ProductsCategory == null ||
+                Product.Supplier == null ||
+                Product.Manufacturer == null ||
+                Product.Prise == 0)
                 return false;
             return true;
         }
@@ -179,7 +170,7 @@ namespace UP._02._01.Windows
             }
             try
             {
-                
+
                 //Product.Articule = Product.Articule;
                 Core.context.Products.AddOrUpdate(Product);
                 Core.context.SaveChanges();
@@ -191,10 +182,8 @@ namespace UP._02._01.Windows
                 MessageBoxHelper.MessError($"Error: {ex}");
                 return;
             }
-            MessageBoxHelper.MessInformation(!isNew ? "Все изменения успешно сохранены": "Продукт успешно создан");
-            DialogResult = true;
-            //Close();
-            return;
+            MessageBoxHelper.MessInformation(!isNew ? "Все изменения успешно сохранены" : "Продукт успешно создан");
+            NavigateBack();
 
         }
 
@@ -227,25 +216,22 @@ namespace UP._02._01.Windows
             if (Product.Equals(origProduct))
             {
                 //this.Close();
-                DialogResult = false;
-                Close();
+                NavigateBack();
             }
             if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
             {
                 Product.CoverPath = null;
                 Product.Name = origProduct.Name;
                 Product.UnitOfMeasures = origProduct.UnitOfMeasures;
-                Product.Prise= origProduct.Prise;
+                Product.Prise = origProduct.Prise;
                 Product.Supplier = origProduct.Supplier;
-                Product.Manufacturer= origProduct.Manufacturer;
-                Product.ProductsCategory= origProduct.ProductsCategory;
-                Product.Discount= origProduct.Discount;
-                Product.Count= origProduct.Count;
-                Product.Deskription= origProduct.Deskription;
-                Product.CoverPath= origProduct.CoverPath;
-                DialogResult = true;
-
-                this.Close();
+                Product.Manufacturer = origProduct.Manufacturer;
+                Product.ProductsCategory = origProduct.ProductsCategory;
+                Product.Discount = origProduct.Discount;
+                Product.Count = origProduct.Count;
+                Product.Deskription = origProduct.Deskription;
+                Product.CoverPath = origProduct.CoverPath;
+                NavigateBack();
             }
 
             //this.Close();

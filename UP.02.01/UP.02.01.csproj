@@ -127,6 +127,12 @@
     <Compile Include="Pages\CatalogProductsPage.xaml.cs">
       <DependentUpon>CatalogProductsPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\EditNewOrderPage.xaml.cs">
+      <DependentUpon>EditNewOrderPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EditNewProductPage.xaml.cs">
+      <DependentUpon>EditNewProductPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\OrderPage.xaml.cs">
       <DependentUpon>OrderPage.xaml</DependentUpon>
     </Compile>
@@ -157,9 +163,6 @@
     <Compile Include="Windows\EditNewOrderWindow.xaml.cs">
       <DependentUpon>EditNewOrderWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Windows\EditNewProductWindow.xaml.cs">
-      <DependentUpon>EditNewProductWindow.xaml</DependentUpon>
-    </Compile>
     <Page Include="Dictionary1.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -184,15 +187,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\EditNewOrderPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\EditNewProductPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\OrderPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Windows\EditNewOrderWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Windows\EditNewProductWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -281,6 +288,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="images\5.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="images\picture.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Model.Context.tt">

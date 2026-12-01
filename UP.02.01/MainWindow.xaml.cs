@@ -36,9 +36,5 @@ namespace UP._02._01
             
         }
 
-        private void btnOrder_Click(object sender, RoutedEventArgs e)
-        {
-            mainFrame.NavigationService.Navigate(new OrderPage());
-        }
     }
 }
