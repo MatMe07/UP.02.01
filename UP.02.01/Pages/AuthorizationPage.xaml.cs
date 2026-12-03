@@ -25,6 +25,11 @@ namespace UP._02._01.Pages
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Обрабатывает кнопку перехода на страницу списка товаров.
+        /// </summary>
+        /// <param name="sender">Данные события</param>
+        /// <param name="e">Источник события</param>
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new CatalogProductsPage());

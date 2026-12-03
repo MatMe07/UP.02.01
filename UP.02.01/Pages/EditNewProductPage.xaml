@@ -6,10 +6,10 @@
       xmlns:local="clr-namespace:UP._02._01.Pages"
       mc:Ignorable="d" 
         d:DataContext="{d:DesignInstance Type=local:EditNewProductPage}"
-      
+      Validation.Error="Window_Error"
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="EditNewProductPage">
-
+      Title="Редактирование\добавление продукта">
+        
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>

@@ -90,6 +90,11 @@ namespace UP._02._01.Pages
         {
             NavigationService.GoBack();
         }
+
+
+        /// <summary>
+        /// Метод сохраняет изображение в папке проекта.
+        /// </summary>
         private void SaveImg()
         {
             //var filePath = Product.CoverPath;
@@ -139,7 +144,7 @@ namespace UP._02._01.Pages
                 {
                     MessageBoxHelper.MessError("Продукт не удален");
                     NavigateBack();
-
+                    return;
                 }
                 MessageBoxHelper.MessInformation("Продукт успешно удален");
                 NavigateBack();

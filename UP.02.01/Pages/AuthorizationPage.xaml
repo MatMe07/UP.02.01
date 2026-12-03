@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:UP._02._01.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="AuthorizationPage">
+      Title="Авторизация">
 
     <Grid HorizontalAlignment="Center" VerticalAlignment="Center" >
         <Grid Grid.Row="1">

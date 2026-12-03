@@ -86,6 +86,14 @@ namespace UP._02._01.Pages
                 NavigateBack();
             }
         }
+
+        /// <summary>
+        /// Проверяет заполнены ли основные поля
+        /// </summary>
+        /// <returns>
+        /// true, если все поля заполнены;
+        /// иначе - false
+        /// </returns>
         private bool CheckField()
         {
             if (string.IsNullOrWhiteSpace(Order.Articule) ||
@@ -102,10 +110,11 @@ namespace UP._02._01.Pages
                 var result = MessageBoxHelper.MessQuestion("Вы дейстительно хотите удалить заказ?");
                 if (result)
                 {
-                    foreach (var ProdOrder in Order.ProductsOrders)
+                    var prodOrders = Core.context.ProductsOrders.Where(po=>po.OrderId == Order.ID).ToList();
+                    foreach (var ProdOrder in prodOrders)
                     {
                         Core.context.ProductsOrders.Remove(ProdOrder);
-
+                        Core.context.SaveChanges();
                     }
                     Core.context.SaveChanges();
                     Core.context.Orders.Remove(Order);

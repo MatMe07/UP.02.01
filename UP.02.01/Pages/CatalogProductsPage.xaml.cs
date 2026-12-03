@@ -170,7 +170,9 @@ namespace UP._02._01.Pages
         {
             PropertyChanged?.Invoke (this, new PropertyChangedEventArgs (propertyName));
         }
-
+        /// <summary>
+        /// Метод загружает из бд все продукты.
+        /// </summary>
         public void RefreshData()
         {
             _allProducts = Core.context.Products.ToList();
@@ -185,10 +187,8 @@ namespace UP._02._01.Pages
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            //if (UserData.IsAuth)
-            //{
             btnOrder.Visibility = UserData.IsAuth && UserData.User.RoleId != 1 ? Visibility.Visible : Visibility.Collapsed;
-            //}
+           
             RefreshData();
 
             //btnBack.Visibility =  UserData.IsAuth ? Visibility.Collapsed : Visibility.Visible;

@@ -40,7 +40,11 @@ namespace UP._02._01.Pages
                 Orders.Add(item);
             }
         }
-
+        /// <summary>
+        /// Возврат на предыдущую страницу
+        /// </summary>
+        /// <param name="sender">Данные события</param>
+        /// <param name="e">Источник события</param>
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.GoBack();
