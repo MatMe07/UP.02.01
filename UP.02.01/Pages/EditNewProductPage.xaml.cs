@@ -103,7 +103,9 @@ namespace UP._02._01.Pages
             var path = Directory.GetParent(Directory.GetCurrentDirectory()).FullName;
             Console.WriteLine(path);
             string destPath = Path.Combine(targetDir, Product.CoverPath);
-
+            string oldImgPath = Path.Combine(targetDir, origProduct.CoverPath);
+            if (File.Exists(oldImgPath) && oldImgPath != destPath) 
+                File.Delete(oldImgPath);
             File.Copy(CoverPath, destPath, true);
             //File.Copy(CoverPath, $"{pathDirectory}\\{Product.CoverPath}");
         }
@@ -119,7 +121,7 @@ namespace UP._02._01.Pages
             {
                 //if (res.)
                 var filePath = res.FileName;
-                var fileInfo = new FileInfo(filePath);
+                //var fileInfo = new FileInfo(filePath);
 
                 CoverPath = filePath;
 

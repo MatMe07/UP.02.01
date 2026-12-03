@@ -55,7 +55,7 @@ namespace UP._02._01.Pages
 
             InitializeComponent();
             DataContext = this;
-
+            btnDelete.Visibility = isNew ? Visibility.Collapsed : Visibility.Visible;
         }
 
 
@@ -74,7 +74,7 @@ namespace UP._02._01.Pages
             {
                 //this.Close();
                 NavigateBack();
-
+                return;
             }
             if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
             {
@@ -116,7 +116,7 @@ namespace UP._02._01.Pages
                         Core.context.ProductsOrders.Remove(ProdOrder);
                         Core.context.SaveChanges();
                     }
-                    Core.context.SaveChanges();
+                    
                     Core.context.Orders.Remove(Order);
                     Core.context.SaveChanges();
 

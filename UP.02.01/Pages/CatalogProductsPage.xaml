@@ -72,11 +72,6 @@
                                 <ColumnDefinition Width="auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <!--<StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding ProductsCategory.Name}" FontWeight="DemiBold" TextWrapping="Wrap"/>
-                                <TextBlock Text="  |  " FontWeight="DemiBold" TextWrapping="Wrap"/>
-                                <TextBlock Text="{Binding Name}" FontWeight="DemiBold" TextWrapping="Wrap"/>
-                            </StackPanel>-->
                             <TextBlock Text="{Binding CategoryNameAndName}" Grid.ColumnSpan="2" FontWeight="DemiBold" TextTrimming="CharacterEllipsis"/>
 
                             <TextBlock Text="Описание товара:" Grid.Row="1"/>
