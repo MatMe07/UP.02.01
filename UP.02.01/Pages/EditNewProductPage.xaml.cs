@@ -9,6 +9,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media.Imaging;
 
 namespace UP._02._01.Pages
 {
@@ -36,8 +37,8 @@ namespace UP._02._01.Pages
         private bool isNew = true;
         private string pathDirectory;
 
-        private string _coverPaht;
-        public string CoverPath
+        private BitmapImage _coverPaht;
+        public BitmapImage CoverPath
         {
             get => _coverPaht;
             set
@@ -99,14 +100,35 @@ namespace UP._02._01.Pages
         {
             //var filePath = Product.CoverPath;
             string targetDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
+
             Directory.CreateDirectory(targetDir);
-            var path = Directory.GetParent(Directory.GetCurrentDirectory()).FullName;
-            Console.WriteLine(path);
+
+
+
             string destPath = Path.Combine(targetDir, Product.CoverPath);
-            string oldImgPath = Path.Combine(targetDir, origProduct.CoverPath);
-            if (File.Exists(oldImgPath) && oldImgPath != destPath) 
-                File.Delete(oldImgPath);
-            File.Copy(CoverPath, destPath, true);
+
+
+
+
+            if ( !string.Equals(origProduct.CoverPath, "picture.png") )
+            {
+                string oldImgPath = Path.Combine(targetDir, origProduct.CoverPath);
+                if (File.Exists(oldImgPath) && !File.Equals(destPath, oldImgPath))
+                {
+                    File.Delete(oldImgPath);
+                }
+
+            }
+
+            var encoder = new JpegBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(CoverPath));
+
+            using (var stream = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                encoder.Save(stream);
+            }
+
+            //File.Copy(CoverPath, destPath, true);
             //File.Copy(CoverPath, $"{pathDirectory}\\{Product.CoverPath}");
         }
 
@@ -114,7 +136,7 @@ namespace UP._02._01.Pages
         {
             Console.WriteLine(Product.CoverPathImg);
             var res = new OpenFileDialog();
-            res.Filter = "(*.png)|*.png|(*.jpg)|*.jpg";
+            res.Filter = "(*.jpg;*.png)|*.jpg;*.png";
 
 
             if (res.ShowDialog() == true)
@@ -122,8 +144,16 @@ namespace UP._02._01.Pages
                 //if (res.)
                 var filePath = res.FileName;
                 //var fileInfo = new FileInfo(filePath);
-
-                CoverPath = filePath;
+                var bitmap = new BitmapImage();
+                using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                {
+                    bitmap.BeginInit();
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.StreamSource = stream;
+                    bitmap.EndInit();
+                }
+                bitmap.Freeze();
+                CoverPath = bitmap;
 
                 Product.CoverPath = Path.GetFileName(filePath);
                 OnPropertyChanged(nameof(Product));
@@ -142,7 +172,7 @@ namespace UP._02._01.Pages
                     Core.context.Products.Remove(Product);
                     Core.context.SaveChanges();
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     MessageBoxHelper.MessError("Продукт не удален");
                     NavigateBack();
@@ -177,8 +207,6 @@ namespace UP._02._01.Pages
             }
             try
             {
-
-                //Product.Articule = Product.Articule;
                 Core.context.Products.AddOrUpdate(Product);
                 Core.context.SaveChanges();
                 if (Product.CoverPath != origProduct.CoverPath)

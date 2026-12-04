@@ -6,24 +6,38 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 
 namespace UP._02._01
 {
     public partial class Product 
     {
-        private string _coverPathImg = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", "picture.png");
-        public string CoverPathImg
+        public BitmapImage CoverPathImg
         {
             get
             {
-                var covPath = CoverPath == null ? _coverPathImg : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", CoverPath);
+                var fileName = string.IsNullOrWhiteSpace(CoverPath) ? "picture.png" : CoverPath;
+                var imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", fileName);
+                if (!File.Exists(imgPath))
+                    return null;
 
-                return File.Exists(covPath) ? covPath : _coverPathImg;
+                BitmapImage bitmap = new BitmapImage();
+                using (var stream = new FileStream(imgPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                {
+                    bitmap.BeginInit();
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.StreamSource = stream;
+                    bitmap.EndInit();
+                    
+                }
+                bitmap.Freeze();
+
+                return bitmap;
             }
-            set
-            {
-                _coverPathImg = value;
-            }
+            //set
+            //{
+            //    _coverPathImg = value;
+            //}
         }
 
         public bool IsDiscountBig => Count > 0 && Discount >= 15;
