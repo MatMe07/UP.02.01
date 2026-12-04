@@ -187,13 +187,13 @@ namespace UP._02._01.Pages
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            btnOrder.Visibility = UserData.IsAuth && UserData.User.RoleId != 1 ? Visibility.Visible : Visibility.Collapsed;
+            btnOrder.Visibility = UserData.IsAuth && UserData.User.RoleId != 3 ? Visibility.Visible : Visibility.Collapsed;
            
             RefreshData();
 
             //btnBack.Visibility =  UserData.IsAuth ? Visibility.Collapsed : Visibility.Visible;
             btnCreateProuduct.Visibility =  UserData.User?.IsAdmin ?? false ? Visibility.Visible : Visibility.Collapsed;
-            stckPanelPoisk.Visibility = (UserData.IsAuth && UserData.User?.RoleId != 1 ) ? Visibility.Visible : Visibility.Collapsed;
+            stckPanelPoisk.Visibility = (UserData.IsAuth && UserData.User?.RoleId != 3 ) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void ListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
