@@ -12,12 +12,12 @@ namespace UP._02._01
     using System;
     using System.Collections.Generic;
     
-    public partial class ProductsOrder
+    public partial class OrderProduct
     {
         public int ID { get; set; }
-        public int ProductId { get; set; }
+        public int ProductID { get; set; }
         public int Quantity { get; set; }
-        public int OrderId { get; set; }
+        public int OrderID { get; set; }
     
         public virtual Order Order { get; set; }
         public virtual Product Product { get; set; }

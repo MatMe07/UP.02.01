@@ -13,10 +13,10 @@ namespace UP._02._01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class PunktVidachi1Entities : DbContext
+    public partial class PunktVidachi2Entities : DbContext
     {
-        public PunktVidachi1Entities()
-            : base("name=PunktVidachi1Entities")
+        public PunktVidachi2Entities()
+            : base("name=PunktVidachi2Entities")
         {
         }
     
@@ -25,14 +25,14 @@ namespace UP._02._01
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<Manufacture> Manufactures { get; set; }
+        public virtual DbSet<Category> Categories { get; set; }
+        public virtual DbSet<Manufacturer> Manufacturers { get; set; }
         public virtual DbSet<Order> Orders { get; set; }
-        public virtual DbSet<OrderStatus> OrderStatuses { get; set; }
-        public virtual DbSet<PickupPoint> PickupPoints { get; set; }
+        public virtual DbSet<OrderProduct> OrderProducts { get; set; }
         public virtual DbSet<Product> Products { get; set; }
-        public virtual DbSet<ProductsCategory> ProductsCategories { get; set; }
-        public virtual DbSet<ProductsOrder> ProductsOrders { get; set; }
+        public virtual DbSet<PunkVidachi> PunkVidachis { get; set; }
         public virtual DbSet<Role> Roles { get; set; }
+        public virtual DbSet<StatusOrder> StatusOrders { get; set; }
         public virtual DbSet<Supplier> Suppliers { get; set; }
         public virtual DbSet<User> Users { get; set; }
     }

@@ -17,22 +17,22 @@ namespace UP._02._01
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Order()
         {
-            this.ProductsOrders = new HashSet<ProductsOrder>();
+            this.OrderProducts = new HashSet<OrderProduct>();
         }
     
         public int ID { get; set; }
-        public string Articul { get; set; }
+        public string Articule { get; set; }
         public System.DateTime DateOrder { get; set; }
         public System.DateTime DateDelivery { get; set; }
-        public int PickupPointsId { get; set; }
-        public int UserID { get; set; }
-        public int CodeOptaining { get; set; }
-        public int StatusId { get; set; }
+        public int PunktVidachiID { get; set; }
+        public int ClientID { get; set; }
+        public int CodePoluch { get; set; }
+        public int StatusID { get; set; }
     
-        public virtual OrderStatus OrderStatus { get; set; }
-        public virtual PickupPoint PickupPoint { get; set; }
+        public virtual PunkVidachi PunkVidachi { get; set; }
+        public virtual StatusOrder StatusOrder { get; set; }
         public virtual User User { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ProductsOrder> ProductsOrders { get; set; }
+        public virtual ICollection<OrderProduct> OrderProducts { get; set; }
     }
 }

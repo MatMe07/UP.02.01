@@ -4,26 +4,26 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="709acab825514db489b4fe1d0c7f70d3" Name="Diagram1">
-        <EntityTypeShape EntityType="PunktVidachi1Model.Manufacture" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.Order" Width="1.5" PointX="3" PointY="11.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.OrderStatus" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.PickupPoint" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.Product" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.ProductsCategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.ProductsOrder" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.Role" Width="1.5" PointX="1.5" PointY="17.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="PunktVidachi1Model.User" Width="1.5" PointX="0.75" PointY="14.125" IsExpanded="true" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_Products_Manufactures" ManuallyRouted="false" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_Order_OrderStatus" ManuallyRouted="false" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_Order_PunktVidachi" ManuallyRouted="false" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_Order_Users" ManuallyRouted="false" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_ProductsOrders_Order" ManuallyRouted="false" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_Products_CategoryProduct" ManuallyRouted="false" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_Products_Suppliers" ManuallyRouted="false" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_ProductsOrders_Products" ManuallyRouted="false" />
-        <AssociationConnector Association="PunktVidachi1Model.FK_Users_Roles" ManuallyRouted="false" />
+      <Diagram DiagramId="e256b4ca210b47e7805c07a24395d2f2" Name="Diagram1">
+        <EntityTypeShape EntityType="PunktVidachi2Model.Category" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.Manufacturer" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.Order" Width="1.5" PointX="3" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.OrderProduct" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.Product" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.PunkVidachi" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.Role" Width="1.5" PointX="1.5" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.StatusOrder" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PunktVidachi2Model.User" Width="1.5" PointX="0.75" PointY="14.125" IsExpanded="true" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_Product_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_Product_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_Order_PunkVidachi" ManuallyRouted="false" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_Order_StatusOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_Order_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_OrderProduc_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_OrderProduct_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_Product_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="PunktVidachi2Model.FK_Users_Roles" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

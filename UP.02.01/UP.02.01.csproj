@@ -95,8 +95,11 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="BoolVisibleConverter.cs" />
+    <Compile Include="Category.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Core.cs" />
-    <Compile Include="Manufacture.cs">
+    <Compile Include="Manufacturer.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="MessageBoxHelper.cs" />
@@ -118,7 +121,7 @@
     <Compile Include="Order.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="OrderStatus.cs">
+    <Compile Include="OrderProduct.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Pages\AuthorizationPage.xaml.cs">
@@ -138,19 +141,16 @@
     </Compile>
     <Compile Include="Partial\Product.cs" />
     <Compile Include="Partial\User.cs" />
-    <Compile Include="PickupPoint.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="Product.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="ProductsCategory.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProductsOrder.cs">
+    <Compile Include="PunkVidachi.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Role.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StatusOrder.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Supplier.cs">
@@ -234,7 +234,7 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="db\script_Toys.sql" />
+    <Content Include="db\script_Stroika.sql" />
     <Content Include="images\1.JPG">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
