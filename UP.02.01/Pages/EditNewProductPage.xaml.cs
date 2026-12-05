@@ -163,7 +163,7 @@ namespace UP._02._01.Pages
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
-            var result = MessageBoxHelper.MessQuestion("Вы дейстительно хотите удалить продукт?");
+            var result = MessageBoxHelper.MessQuestion("Вы действительно хотите удалить продукт?");
             if (result)
             {
                 //Product.IsActive = false;

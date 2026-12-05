@@ -160,9 +160,6 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="UserData.cs" />
-    <Compile Include="Windows\EditNewOrderWindow.xaml.cs">
-      <DependentUpon>EditNewOrderWindow.xaml</DependentUpon>
-    </Compile>
     <Page Include="Dictionary1.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -196,10 +193,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\OrderPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Windows\EditNewOrderWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
