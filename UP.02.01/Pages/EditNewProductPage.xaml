@@ -4,12 +4,15 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:UP._02._01.Pages"
+      xmlns:localc="clr-namespace:UP._02._01"
       mc:Ignorable="d" 
         d:DataContext="{d:DesignInstance Type=local:EditNewProductPage}"
       Validation.Error="Window_Error"
       d:DesignHeight="450" d:DesignWidth="800"
       Title="Редактирование\добавление продукта">
-        
+    <Page.Resources>
+        <localc:BoolVisibleConverter x:Key="boolVisibleConverter"/>
+    </Page.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -42,8 +45,8 @@
                 <Button Content="Изменить изображение" Click="BtnChangeImage_Click" Background="{DynamicResource dopBack}" />
             </StackPanel>
 
-            <TextBlock Text="ID: " Grid.Row="0" Grid.Column="1"/>
-            <TextBlock Width="100" Text="{Binding Product.ID}" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Left"/>
+            <TextBlock Text="ID: " Grid.Row="0" Grid.Column="1" Visibility="{Binding Product.IsOld, Converter={StaticResource boolVisibleConverter}}"/>
+            <TextBlock Width="100" Text="{Binding Product.ID}" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Left" Visibility="{Binding Product.IsOld, Converter={StaticResource boolVisibleConverter}}"/>
 
             <TextBlock Text="Наименование: " Grid.Row="1" Grid.Column="1"/>
             <TextBox Width="100" Grid.Row="1" Text="{Binding Product.Name, Mode=TwoWay}"
