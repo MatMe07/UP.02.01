@@ -24,16 +24,16 @@ namespace UP._02._01
         public string Articule { get; set; }
         public string Name { get; set; }
         public string UnitOfMeasures { get; set; }
-        public decimal Prise { get; set; }
+        public decimal Price { get; set; }
         public int SupplierId { get; set; }
-        public int ManufacturerId { get; set; }
+        public int ManufactureId { get; set; }
         public int ProductCategoryId { get; set; }
         public int Discount { get; set; }
         public int Count { get; set; }
-        public string Deskription { get; set; }
+        public string Description { get; set; }
         public string CoverPath { get; set; }
     
-        public virtual Manufacturer Manufacturer { get; set; }
+        public virtual Manufacture Manufacture { get; set; }
         public virtual ProductsCategory ProductsCategory { get; set; }
         public virtual Supplier Supplier { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

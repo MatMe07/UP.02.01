@@ -14,7 +14,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using UP._02._01.Windows;
 
 namespace UP._02._01.Pages
 {
@@ -58,7 +57,7 @@ namespace UP._02._01.Pages
                 OnPropertyChanged(nameof(SortText));
             }
         }
-        private string filtText = "Все диапазоны";
+        private string filtText = "Все поставщики";
         public string FiltText
         {
             get
@@ -89,14 +88,8 @@ namespace UP._02._01.Pages
             };
             comboSort.ItemsSource = SortingLst;
 
-            FiltringLst = new List<string>
-            {
-                "Все диапазоны",
-                "0-11,99%",
-                "12 - 18,99 %",
-                "19 % и более",
-
-            };
+            FiltringLst = Core.context.Suppliers.Select(x => x.Name).ToList();
+            FiltringLst.Insert(0, "Все поставщики");
             comboFilt.ItemsSource = FiltringLst;
         }
 
@@ -105,9 +98,9 @@ namespace UP._02._01.Pages
             var searchTxt = TxtSearch.ToLower();
             var lstProduct = _allProducts.Where(p=>
             p.Name.ToLower().Contains(searchTxt) ||
-            p.Deskription.ToLower().Contains(searchTxt) ||
+            p.Description.ToLower().Contains(searchTxt) ||
             p.Supplier.Name.ToLower().Contains(searchTxt) ||
-            p.Manufacturer.Name.ToLower().Contains(searchTxt) ||
+            p.Manufacture.Name.ToLower().Contains(searchTxt) ||
             p.UnitOfMeasures.ToLower().Contains(searchTxt) ||
             p.ProductsCategory.Name.ToLower().Contains(searchTxt)
             );
@@ -138,19 +131,9 @@ namespace UP._02._01.Pages
                     break;
             }
 
-            switch (FiltText)
+            if (FiltText != "Все поставщики")
             {
-                case "0-11,99%": 
-                    lstProduct = lstProduct.Where(p => p.Discount >= 0 && p.Discount <=11.99);
-                    break;
-                case "12 - 18,99 %":
-                    lstProduct = lstProduct.Where(p => p.Discount >= 12 && p.Discount <= 18.99);
-
-                    break;
-                case "19 % и более":
-                    lstProduct = lstProduct.Where(p => p.Discount >= 19);
-
-                    break;
+                lstProduct = lstProduct.Where(p => p.Supplier.Name == FiltText);
             }
 
 

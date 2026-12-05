@@ -44,7 +44,7 @@ namespace UP._02._01.Pages
             Order = order;
 
             _OldOrder.ID = order.ID;
-            _OldOrder.Articule = order.Articule;
+            _OldOrder.Articul = order.Articul;
             _OldOrder.PickupPoint = order.PickupPoint;
             _OldOrder.CodeOptaining = order.CodeOptaining;
             _OldOrder.OrderStatus = order.OrderStatus;
@@ -79,7 +79,7 @@ namespace UP._02._01.Pages
             if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
             {
                 Order.ID = _OldOrder.ID;
-                Order.Articule = _OldOrder.Articule;
+                Order.Articul = _OldOrder.Articul;
                 Order.PickupPoint = _OldOrder.PickupPoint;
                 Order.CodeOptaining = _OldOrder.CodeOptaining;
                 Order.OrderStatus = _OldOrder.OrderStatus;
@@ -96,7 +96,7 @@ namespace UP._02._01.Pages
         /// </returns>
         private bool CheckField()
         {
-            if (string.IsNullOrWhiteSpace(Order.Articule) ||
+            if (string.IsNullOrWhiteSpace(Order.Articul) ||
                 Order.PickupPoint == null ||
                 Order.OrderStatus == null)
                 return false;
@@ -143,7 +143,7 @@ namespace UP._02._01.Pages
             {
                 if (isNew)
                 {
-                    Order.ClientId = 1;
+                    Order.UserID = 1;
                     Order.CodeOptaining = Core.context.Orders.OrderByDescending(o => o.CodeOptaining).FirstOrDefault().CodeOptaining + 1;
                 }
                 Core.context.Orders.AddOrUpdate(Order);

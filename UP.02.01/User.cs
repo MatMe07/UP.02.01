@@ -22,9 +22,7 @@ namespace UP._02._01
     
         public int ID { get; set; }
         public int RoleId { get; set; }
-        public string LastName { get; set; }
-        public string FirstName { get; set; }
-        public string MiddleName { get; set; }
+        public string FIO { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
     

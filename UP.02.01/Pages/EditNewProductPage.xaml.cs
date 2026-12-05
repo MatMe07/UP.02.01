@@ -33,7 +33,7 @@ namespace UP._02._01.Pages
 
         public ObservableCollection<ProductsCategory> productsCategories { get; } = new ObservableCollection<ProductsCategory>();
         public List<Supplier> Suppliers { get; set; }
-        public List<Manufacturer> Manufactureres { get; set; }
+        public List<Manufacture> Manufactureres { get; set; }
         private bool isNew = true;
         private string pathDirectory;
 
@@ -56,7 +56,7 @@ namespace UP._02._01.Pages
 
 
             Suppliers = Core.context.Suppliers.ToList();
-            Manufactureres = Core.context.Manufacturers.ToList();
+            Manufactureres = Core.context.Manufactures.ToList();
 
             InitializeComponent();
             DataContext = this;
@@ -110,9 +110,9 @@ namespace UP._02._01.Pages
 
 
 
-            if ( !string.Equals(origProduct.CoverPath, "picture.png") )
+            if (!isNew && !string.Equals(origProduct?.CoverPath, "picture.png") )
             {
-                string oldImgPath = Path.Combine(targetDir, origProduct.CoverPath);
+                string oldImgPath = Path.Combine(targetDir, origProduct?.CoverPath);
                 if (File.Exists(oldImgPath) && !File.Equals(destPath, oldImgPath))
                 {
                     File.Delete(oldImgPath);
@@ -188,12 +188,12 @@ namespace UP._02._01.Pages
         private bool CheckField()
         {
             if (string.IsNullOrWhiteSpace(Product.Name) ||
-                string.IsNullOrWhiteSpace(Product.Deskription) ||
+                string.IsNullOrWhiteSpace(Product.Description) ||
                 string.IsNullOrWhiteSpace(Product.UnitOfMeasures) ||
                 Product.ProductsCategory == null ||
                 Product.Supplier == null ||
-                Product.Manufacturer == null ||
-                Product.Prise == 0)
+                Product.Manufacture == null ||
+                Product.Price == 0)
                 return false;
             return true;
         }
@@ -209,7 +209,7 @@ namespace UP._02._01.Pages
             {
                 Core.context.Products.AddOrUpdate(Product);
                 Core.context.SaveChanges();
-                if (Product.CoverPath != origProduct.CoverPath)
+                if (Product.CoverPath != origProduct?.CoverPath)
                     SaveImg();
             }
             catch (Exception ex)
@@ -226,7 +226,7 @@ namespace UP._02._01.Pages
         {
             if (e.Action == ValidationErrorEventAction.Added)
             {
-                txtPrice.Text = Product.Prise.ToString().Replace(',', '.');
+                txtPrice.Text = Product.Price.ToString().Replace(',', '.');
                 MessageBoxHelper.MessError("Неверный формат");
             }
         }
@@ -235,13 +235,13 @@ namespace UP._02._01.Pages
             var origProd = new Product();
             origProd.Name = product.Name;
             origProd.UnitOfMeasures = product.UnitOfMeasures;
-            origProd.Prise = product.Prise;
+            origProd.Price = product.Price;
             origProd.Supplier = product.Supplier;
-            origProd.Manufacturer = product.Manufacturer;
+            origProd.Manufacture = product.Manufacture;
             origProd.ProductsCategory = product.ProductsCategory;
             origProd.Discount = product.Discount;
             origProd.Count = product.Count;
-            origProd.Deskription = product.Deskription;
+            origProd.Description = product.Description;
             origProd.CoverPath = product.CoverPath;
             return origProd;
         }
@@ -258,13 +258,13 @@ namespace UP._02._01.Pages
                 Product.CoverPath = null;
                 Product.Name = origProduct.Name;
                 Product.UnitOfMeasures = origProduct.UnitOfMeasures;
-                Product.Prise = origProduct.Prise;
+                Product.Price = origProduct.Price;
                 Product.Supplier = origProduct.Supplier;
-                Product.Manufacturer = origProduct.Manufacturer;
+                Product.Manufacture = origProduct.Manufacture;
                 Product.ProductsCategory = origProduct.ProductsCategory;
                 Product.Discount = origProduct.Discount;
                 Product.Count = origProduct.Count;
-                Product.Deskription = origProduct.Deskription;
+                Product.Description = origProduct.Description;
                 Product.CoverPath = origProduct.CoverPath;
                 NavigateBack();
             }

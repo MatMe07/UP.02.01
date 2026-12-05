@@ -30,7 +30,7 @@
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
                 <TextBlock Text="Артикул: " Grid.Row="0"/>
-                <TextBox Text="{Binding Order.Articule, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" MinWidth="100" MaxWidth="180" HorizontalAlignment="Left"/>
+                <TextBox Text="{Binding Order.Articul, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" MinWidth="100" MaxWidth="180" HorizontalAlignment="Left"/>
 
                 <TextBlock Text="Cтатус заказа: " Grid.Row="1"/>
                 <ComboBox Grid.Row="1" ItemsSource="{Binding  orderStatuses}"

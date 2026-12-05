@@ -21,11 +21,11 @@ namespace UP._02._01
         }
     
         public int ID { get; set; }
-        public string Articule { get; set; }
+        public string Articul { get; set; }
         public System.DateTime DateOrder { get; set; }
         public System.DateTime DateDelivery { get; set; }
         public int PickupPointsId { get; set; }
-        public int ClientId { get; set; }
+        public int UserID { get; set; }
         public int CodeOptaining { get; set; }
         public int StatusId { get; set; }
     

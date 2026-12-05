@@ -12,10 +12,10 @@ namespace UP._02._01
     using System;
     using System.Collections.Generic;
     
-    public partial class Manufacturer
+    public partial class Manufacture
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Manufacturer()
+        public Manufacture()
         {
             this.Products = new HashSet<Product>();
         }

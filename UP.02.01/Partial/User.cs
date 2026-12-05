@@ -11,6 +11,5 @@ namespace UP._02._01
         public bool IsAdmin => RoleId == 1;
         public bool IsManager => RoleId == 2;
 
-        public string FIO => $"{FirstName} {LastName} {MiddleName}";
     }
 }
