@@ -70,21 +70,14 @@ namespace UP._02._01.Pages
         }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (Order.Equals(_OldOrder))
-            {
-                //this.Close();
-                NavigateBack();
-                return;
-            }
-            if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
-            {
-                Order.ID = _OldOrder.ID;
-                Order.Articule = _OldOrder.Articule;
-                Order.PickupPoint = _OldOrder.PickupPoint;
-                Order.CodeOptaining = _OldOrder.CodeOptaining;
-                Order.OrderStatus = _OldOrder.OrderStatus;
-                NavigateBack();
-            }
+
+            Order.ID = _OldOrder.ID;
+            Order.Articule = _OldOrder.Articule;
+            Order.PickupPoint = _OldOrder.PickupPoint;
+            Order.CodeOptaining = _OldOrder.CodeOptaining;
+            Order.OrderStatus = _OldOrder.OrderStatus;
+            NavigateBack();
+            return;
         }
 
         /// <summary>
