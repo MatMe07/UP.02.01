@@ -40,7 +40,7 @@ namespace UP._02._01
             //}
         }
 
-        public bool IsDiscountBig => Count > 0 && Discount >= 17;
+        public bool IsDiscountBig => Count > 0 && Discount > 17;
         public bool IsOld => ID != 0;
 
 
