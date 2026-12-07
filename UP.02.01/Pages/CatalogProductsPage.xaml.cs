@@ -104,6 +104,7 @@ namespace UP._02._01.Pages
             var searchTxt = TxtSearch.ToLower();
             var lstProduct = _allProducts.Where(p=>
             p.Name.ToLower().Contains(searchTxt) ||
+            p.Articule.ToLower().Contains(searchTxt) ||
             p.Deskription.ToLower().Contains(searchTxt) ||
             p.Supplier.Name.ToLower().Contains(searchTxt) ||
             p.Manufacturer.Name.ToLower().Contains(searchTxt) ||

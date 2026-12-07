@@ -175,6 +175,9 @@ namespace UP._02._01.Pages
                 catch (Exception)
                 {
                     MessageBoxHelper.MessError("Продукт не удален");
+                    Product.Manufacturer = origProduct.Manufacturer;
+                    Product.ProductsCategory = origProduct.ProductsCategory;
+                    Product.Supplier = origProduct.Supplier;
                     NavigateBack();
                     return;
                 }
@@ -232,30 +235,29 @@ namespace UP._02._01.Pages
         }
         public Product Clone(Product product)
         {
-            var origProd = new Product();
-            origProd.Name = product.Name;
-            origProd.UnitOfMeasures = product.UnitOfMeasures;
-            origProd.Prise = product.Prise;
-            origProd.Supplier = product.Supplier;
-            origProd.Manufacturer = product.Manufacturer;
-            origProd.ProductsCategory = product.ProductsCategory;
-            origProd.Discount = product.Discount;
-            origProd.Count = product.Count;
-            origProd.Deskription = product.Deskription;
-            origProd.CoverPath = product.CoverPath;
+            var origProd = new Product
+            {
+                Name = product.Name,
+                UnitOfMeasures = product.UnitOfMeasures,
+                Prise = product.Prise,
+                Supplier = product.Supplier,
+                Manufacturer = product.Manufacturer,
+                ProductsCategory = product.ProductsCategory,
+                Discount = product.Discount,
+                Count = product.Count,
+                Deskription = product.Deskription,
+                CoverPath = product.CoverPath
+            };
             return origProd;
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (Product.Equals(origProduct))
-            {
-                //this.Close();
-                NavigateBack();
-            }
-            if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
-            {
-                Product.CoverPath = null;
+
+            
+            //if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
+            
+                Product.CoverPath = origProduct.CoverPath;
                 Product.Name = origProduct.Name;
                 Product.UnitOfMeasures = origProduct.UnitOfMeasures;
                 Product.Prise = origProduct.Prise;
@@ -267,7 +269,8 @@ namespace UP._02._01.Pages
                 Product.Deskription = origProduct.Deskription;
                 Product.CoverPath = origProduct.CoverPath;
                 NavigateBack();
-            }
+            return;
+            //}
 
             //this.Close();
         }
