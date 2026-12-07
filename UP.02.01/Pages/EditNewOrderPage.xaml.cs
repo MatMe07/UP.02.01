@@ -70,21 +70,14 @@ namespace UP._02._01.Pages
         }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (Order.Equals(_OldOrder))
-            {
-                //this.Close();
-                NavigateBack();
-                return;
-            }
-            if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
-            {
-                Order.ID = _OldOrder.ID;
-                Order.Articul = _OldOrder.Articul;
-                Order.PickupPoint = _OldOrder.PickupPoint;
-                Order.CodeOptaining = _OldOrder.CodeOptaining;
-                Order.OrderStatus = _OldOrder.OrderStatus;
-                NavigateBack();
-            }
+
+            Order.ID = _OldOrder.ID;
+            Order.Articul = _OldOrder.Articul;
+            Order.PickupPoint = _OldOrder.PickupPoint;
+            Order.CodeOptaining = _OldOrder.CodeOptaining;
+            Order.OrderStatus = _OldOrder.OrderStatus;
+            NavigateBack();
+            return;
         }
 
         /// <summary>
@@ -143,7 +136,7 @@ namespace UP._02._01.Pages
             {
                 if (isNew)
                 {
-                    Order.UserID = 1;
+                    Order.UserID = UserData.User.ID;
                     Order.CodeOptaining = Core.context.Orders.OrderByDescending(o => o.CodeOptaining).FirstOrDefault().CodeOptaining + 1;
                 }
                 Core.context.Orders.AddOrUpdate(Order);

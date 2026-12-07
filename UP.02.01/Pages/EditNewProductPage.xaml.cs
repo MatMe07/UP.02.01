@@ -38,6 +38,7 @@ namespace UP._02._01.Pages
         private string pathDirectory;
 
         private BitmapImage _coverPaht;
+
         public BitmapImage CoverPath
         {
             get => _coverPaht;
@@ -248,26 +249,20 @@ namespace UP._02._01.Pages
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (Product.Equals(origProduct))
-            {
-                //this.Close();
-                NavigateBack();
-            }
-            if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
-            {
-                Product.CoverPath = null;
-                Product.Name = origProduct.Name;
-                Product.UnitOfMeasures = origProduct.UnitOfMeasures;
-                Product.Price = origProduct.Price;
-                Product.Supplier = origProduct.Supplier;
-                Product.Manufacture = origProduct.Manufacture;
-                Product.ProductsCategory = origProduct.ProductsCategory;
-                Product.Discount = origProduct.Discount;
-                Product.Count = origProduct.Count;
-                Product.Description = origProduct.Description;
-                Product.CoverPath = origProduct.CoverPath;
-                NavigateBack();
-            }
+
+            Product.CoverPath = origProduct.CoverPath;
+            Product.Name = origProduct.Name;
+            Product.UnitOfMeasures = origProduct.UnitOfMeasures;
+            Product.Price = origProduct.Price;
+            Product.Supplier = origProduct.Supplier;
+            Product.Manufacture = origProduct.Manufacture;
+            Product.ProductsCategory = origProduct.ProductsCategory;
+            Product.Discount = origProduct.Discount;
+            Product.Count = origProduct.Count;
+            Product.Description = origProduct.Description;
+            Product.CoverPath = origProduct.CoverPath;
+            NavigateBack();
+            return;
 
             //this.Close();
         }
