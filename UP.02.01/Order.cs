@@ -29,8 +29,8 @@ namespace UP._02._01
         public int CodeOptaining { get; set; }
         public int StatusId { get; set; }
     
-        public virtual OrderStatus OrderStatus { get; set; }
         public virtual PickupPoint PickupPoint { get; set; }
+        public virtual OrderStatus OrderStatus { get; set; }
         public virtual User User { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ProductsOrder> ProductsOrders { get; set; }

@@ -1,14 +1,12 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <SolidColorBrush Color="#F5DEB3" x:Key="dopBack"/>
-    <SolidColorBrush Color="#DEB887" x:Key="accentVnim"/>
+    <SolidColorBrush Color="#DAA520" x:Key="dopBack"/>
+    <SolidColorBrush Color="#B8860B" x:Key="accentVnim"/>
     <Style TargetType="Frame" >
         <Setter Property="Background" Value="White"/>
-
-
     </Style>
     <Style TargetType="TextBlock" >
-        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
     </Style>
 </ResourceDictionary>

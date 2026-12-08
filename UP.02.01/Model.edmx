@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище PunktVidachi1Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище PunktVidachi2Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Manufactures">
           <Key>
             <PropertyRef Name="ID" />
@@ -12,11 +12,11 @@
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
         </EntityType>
-        <EntityType Name="Orders">
+        <EntityType Name="Order">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
-          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Articul" Type="nvarchar" MaxLength="255" />
           <Property Name="DateOrder" Type="datetime" Nullable="false" />
           <Property Name="DateDelivery" Type="datetime" Nullable="false" />
@@ -37,23 +37,23 @@
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Address" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="Products">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Articule" Type="nvarchar" MaxLength="255" />
+          <Property Name="Articul" Type="nvarchar" MaxLength="255" />
           <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="UnitOfMeasures" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
-          <Property Name="SupplierId" Type="int" Nullable="false" />
-          <Property Name="ManufactureId" Type="int" Nullable="false" />
-          <Property Name="ProductCategoryId" Type="int" Nullable="false" />
+          <Property Name="SupplierID" Type="int" Nullable="false" />
+          <Property Name="ManufactureID" Type="int" Nullable="false" />
+          <Property Name="CategoryID" Type="int" Nullable="false" />
           <Property Name="Discount" Type="int" Nullable="false" />
           <Property Name="Count" Type="int" Nullable="false" />
-          <Property Name="Description" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="CoverPath" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="ProductsCategory">
@@ -96,83 +96,47 @@
           <Property Name="Login" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
         </EntityType>
-        <Association Name="FK_Order_OrderStatus">
-          <End Role="OrderStatuses" Type="Self.OrderStatuses" Multiplicity="1" />
-          <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="OrderStatuses">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Orders">
-              <PropertyRef Name="StatusId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Order_PunktVidachi">
+        <Association Name="FK_Order_PunkVidachi">
           <End Role="PickupPoints" Type="Self.PickupPoints" Multiplicity="1" />
-          <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="PickupPoints">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Orders">
+            <Dependent Role="Order">
               <PropertyRef Name="PickupPointsId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_StatusOrder">
+          <End Role="OrderStatuses" Type="Self.OrderStatuses" Multiplicity="1" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderStatuses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="StatusId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Order_Users">
           <End Role="Users" Type="Self.Users" Multiplicity="1" />
-          <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Users">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Orders">
+            <Dependent Role="Order">
               <PropertyRef Name="UserID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Products_CategoryProduct">
-          <End Role="ProductsCategory" Type="Self.ProductsCategory" Multiplicity="1" />
-          <End Role="Products" Type="Self.Products" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ProductsCategory">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Products">
-              <PropertyRef Name="ProductCategoryId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Products_Manufactures">
-          <End Role="Manufactures" Type="Self.Manufactures" Multiplicity="1" />
-          <End Role="Products" Type="Self.Products" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Manufactures">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Products">
-              <PropertyRef Name="ManufactureId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Products_Suppliers">
-          <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="1" />
-          <End Role="Products" Type="Self.Products" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Suppliers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Products">
-              <PropertyRef Name="SupplierId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ProductsOrders_Order">
-          <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
+        <Association Name="FK_OrderProduc_Order">
+          <End Role="Order" Type="Self.Order" Multiplicity="1" />
           <End Role="ProductsOrders" Type="Self.ProductsOrders" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Orders">
+            <Principal Role="Order">
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="ProductsOrders">
@@ -180,7 +144,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ProductsOrders_Products">
+        <Association Name="FK_OrderProduct_Product">
           <End Role="Products" Type="Self.Products" Multiplicity="1" />
           <End Role="ProductsOrders" Type="Self.ProductsOrders" Multiplicity="*" />
           <ReferentialConstraint>
@@ -189,6 +153,42 @@
             </Principal>
             <Dependent Role="ProductsOrders">
               <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Category">
+          <End Role="ProductsCategory" Type="Self.ProductsCategory" Multiplicity="1" />
+          <End Role="Products" Type="Self.Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductsCategory">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Products">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Company">
+          <End Role="Manufactures" Type="Self.Manufactures" Multiplicity="1" />
+          <End Role="Products" Type="Self.Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Manufactures">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Products">
+              <PropertyRef Name="SupplierID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Suppliers">
+          <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="1" />
+          <End Role="Products" Type="Self.Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Suppliers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Products">
+              <PropertyRef Name="SupplierID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -204,9 +204,9 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище PunktVidachi1ModelContainer">
+        <EntityContainer Name="Хранилище PunktVidachi2ModelContainer">
           <EntitySet Name="Manufactures" EntityType="Self.Manufactures" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Orders" EntityType="Self.Orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderStatuses" EntityType="Self.OrderStatuses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PickupPoints" EntityType="Self.PickupPoints" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Products" EntityType="Self.Products" Schema="dbo" store:Type="Tables" />
@@ -215,37 +215,37 @@
           <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Suppliers" EntityType="Self.Suppliers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK_Order_OrderStatus" Association="Self.FK_Order_OrderStatus">
-            <End Role="OrderStatuses" EntitySet="OrderStatuses" />
-            <End Role="Orders" EntitySet="Orders" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Order_PunktVidachi" Association="Self.FK_Order_PunktVidachi">
+          <AssociationSet Name="FK_Order_PunkVidachi" Association="Self.FK_Order_PunkVidachi">
             <End Role="PickupPoints" EntitySet="PickupPoints" />
-            <End Role="Orders" EntitySet="Orders" />
+            <End Role="Order" EntitySet="Order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_StatusOrder" Association="Self.FK_Order_StatusOrder">
+            <End Role="OrderStatuses" EntitySet="OrderStatuses" />
+            <End Role="Order" EntitySet="Order" />
           </AssociationSet>
           <AssociationSet Name="FK_Order_Users" Association="Self.FK_Order_Users">
             <End Role="Users" EntitySet="Users" />
-            <End Role="Orders" EntitySet="Orders" />
+            <End Role="Order" EntitySet="Order" />
           </AssociationSet>
-          <AssociationSet Name="FK_Products_CategoryProduct" Association="Self.FK_Products_CategoryProduct">
+          <AssociationSet Name="FK_OrderProduc_Order" Association="Self.FK_OrderProduc_Order">
+            <End Role="Order" EntitySet="Order" />
+            <End Role="ProductsOrders" EntitySet="ProductsOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProduct_Product" Association="Self.FK_OrderProduct_Product">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="ProductsOrders" EntitySet="ProductsOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_Category" Association="Self.FK_Product_Category">
             <End Role="ProductsCategory" EntitySet="ProductsCategory" />
             <End Role="Products" EntitySet="Products" />
           </AssociationSet>
-          <AssociationSet Name="FK_Products_Manufactures" Association="Self.FK_Products_Manufactures">
+          <AssociationSet Name="FK_Product_Company" Association="Self.FK_Product_Company">
             <End Role="Manufactures" EntitySet="Manufactures" />
             <End Role="Products" EntitySet="Products" />
           </AssociationSet>
-          <AssociationSet Name="FK_Products_Suppliers" Association="Self.FK_Products_Suppliers">
+          <AssociationSet Name="FK_Product_Suppliers" Association="Self.FK_Product_Suppliers">
             <End Role="Suppliers" EntitySet="Suppliers" />
             <End Role="Products" EntitySet="Products" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ProductsOrders_Order" Association="Self.FK_ProductsOrders_Order">
-            <End Role="Orders" EntitySet="Orders" />
-            <End Role="ProductsOrders" EntitySet="ProductsOrders" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ProductsOrders_Products" Association="Self.FK_ProductsOrders_Products">
-            <End Role="Products" EntitySet="Products" />
-            <End Role="ProductsOrders" EntitySet="ProductsOrders" />
           </AssociationSet>
           <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
             <End Role="Roles" EntitySet="Roles" />
@@ -256,20 +256,20 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="PunktVidachi1Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="PunktVidachi2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="Manufacture">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Products" Relationship="Self.FK_Products_Manufactures" FromRole="Manufactures" ToRole="Products" />
+          <NavigationProperty Name="Products" Relationship="Self.FK_Product_Company" FromRole="Manufactures" ToRole="Products" />
         </EntityType>
         <EntityType Name="Order">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Articul" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="DateOrder" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="DateDelivery" Type="DateTime" Nullable="false" Precision="3" />
@@ -277,10 +277,10 @@
           <Property Name="UserID" Type="Int32" Nullable="false" />
           <Property Name="CodeOptaining" Type="Int32" Nullable="false" />
           <Property Name="StatusId" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="OrderStatus" Relationship="Self.FK_Order_OrderStatus" FromRole="Orders" ToRole="OrderStatuses" />
-          <NavigationProperty Name="PickupPoint" Relationship="Self.FK_Order_PunktVidachi" FromRole="Orders" ToRole="PickupPoints" />
-          <NavigationProperty Name="User" Relationship="Self.FK_Order_Users" FromRole="Orders" ToRole="Users" />
-          <NavigationProperty Name="ProductsOrders" Relationship="Self.FK_ProductsOrders_Order" FromRole="Orders" ToRole="ProductsOrders" />
+          <NavigationProperty Name="PickupPoint" Relationship="Self.FK_Order_PunkVidachi" FromRole="Order" ToRole="PickupPoints" />
+          <NavigationProperty Name="OrderStatus" Relationship="Self.FK_Order_StatusOrder" FromRole="Order" ToRole="OrderStatuses" />
+          <NavigationProperty Name="User" Relationship="Self.FK_Order_Users" FromRole="Order" ToRole="Users" />
+          <NavigationProperty Name="ProductsOrders" Relationship="Self.FK_OrderProduc_Order" FromRole="Order" ToRole="ProductsOrders" />
         </EntityType>
         <EntityType Name="OrderStatus">
           <Key>
@@ -288,36 +288,36 @@
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="StatusName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Orders" Relationship="Self.FK_Order_OrderStatus" FromRole="OrderStatuses" ToRole="Orders" />
+          <NavigationProperty Name="Orders" Relationship="Self.FK_Order_StatusOrder" FromRole="OrderStatuses" ToRole="Order" />
         </EntityType>
         <EntityType Name="PickupPoint">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Orders" Relationship="Self.FK_Order_PunktVidachi" FromRole="PickupPoints" ToRole="Orders" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Orders" Relationship="Self.FK_Order_PunkVidachi" FromRole="PickupPoints" ToRole="Order" />
         </EntityType>
         <EntityType Name="Product">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Articule" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Articul" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="UnitOfMeasures" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
-          <Property Name="SupplierId" Type="Int32" Nullable="false" />
-          <Property Name="ManufactureId" Type="Int32" Nullable="false" />
-          <Property Name="ProductCategoryId" Type="Int32" Nullable="false" />
+          <Property Name="SupplierID" Type="Int32" Nullable="false" />
+          <Property Name="ManufactureID" Type="Int32" Nullable="false" />
+          <Property Name="CategoryID" Type="Int32" Nullable="false" />
           <Property Name="Discount" Type="Int32" Nullable="false" />
           <Property Name="Count" Type="Int32" Nullable="false" />
-          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="CoverPath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Manufacture" Relationship="Self.FK_Products_Manufactures" FromRole="Products" ToRole="Manufactures" />
-          <NavigationProperty Name="ProductsCategory" Relationship="Self.FK_Products_CategoryProduct" FromRole="Products" ToRole="ProductsCategory" />
-          <NavigationProperty Name="Supplier" Relationship="Self.FK_Products_Suppliers" FromRole="Products" ToRole="Suppliers" />
-          <NavigationProperty Name="ProductsOrders" Relationship="Self.FK_ProductsOrders_Products" FromRole="Products" ToRole="ProductsOrders" />
+          <NavigationProperty Name="Manufacture" Relationship="Self.FK_Product_Company" FromRole="Products" ToRole="Manufactures" />
+          <NavigationProperty Name="ProductsOrders" Relationship="Self.FK_OrderProduct_Product" FromRole="Products" ToRole="ProductsOrders" />
+          <NavigationProperty Name="ProductsCategory" Relationship="Self.FK_Product_Category" FromRole="Products" ToRole="ProductsCategory" />
+          <NavigationProperty Name="Supplier" Relationship="Self.FK_Product_Suppliers" FromRole="Products" ToRole="Suppliers" />
         </EntityType>
         <EntityType Name="ProductsCategory">
           <Key>
@@ -325,7 +325,7 @@
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Products" Relationship="Self.FK_Products_CategoryProduct" FromRole="ProductsCategory" ToRole="Products" />
+          <NavigationProperty Name="Products" Relationship="Self.FK_Product_Category" FromRole="ProductsCategory" ToRole="Products" />
         </EntityType>
         <EntityType Name="ProductsOrder">
           <Key>
@@ -335,8 +335,8 @@
           <Property Name="ProductId" Type="Int32" Nullable="false" />
           <Property Name="Quantity" Type="Int32" Nullable="false" />
           <Property Name="OrderId" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Order" Relationship="Self.FK_ProductsOrders_Order" FromRole="ProductsOrders" ToRole="Orders" />
-          <NavigationProperty Name="Product" Relationship="Self.FK_ProductsOrders_Products" FromRole="ProductsOrders" ToRole="Products" />
+          <NavigationProperty Name="Order" Relationship="Self.FK_OrderProduc_Order" FromRole="ProductsOrders" ToRole="Order" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_OrderProduct_Product" FromRole="ProductsOrders" ToRole="Products" />
         </EntityType>
         <EntityType Name="Role">
           <Key>
@@ -352,7 +352,7 @@
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Products" Relationship="Self.FK_Products_Suppliers" FromRole="Suppliers" ToRole="Products" />
+          <NavigationProperty Name="Products" Relationship="Self.FK_Product_Suppliers" FromRole="Suppliers" ToRole="Products" />
         </EntityType>
         <EntityType Name="User">
           <Key>
@@ -363,10 +363,10 @@
           <Property Name="FIO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Login" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Orders" Relationship="Self.FK_Order_Users" FromRole="Users" ToRole="Orders" />
+          <NavigationProperty Name="Orders" Relationship="Self.FK_Order_Users" FromRole="Users" ToRole="Order" />
           <NavigationProperty Name="Role" Relationship="Self.FK_Users_Roles" FromRole="Users" ToRole="Roles" />
         </EntityType>
-        <Association Name="FK_Products_Manufactures">
+        <Association Name="FK_Product_Company">
           <End Role="Manufactures" Type="Self.Manufacture" Multiplicity="1" />
           <End Role="Products" Type="Self.Product" Multiplicity="*" />
           <ReferentialConstraint>
@@ -374,51 +374,51 @@
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Products">
-              <PropertyRef Name="ManufactureId" />
+              <PropertyRef Name="SupplierID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Order_OrderStatus">
-          <End Role="OrderStatuses" Type="Self.OrderStatus" Multiplicity="1" />
-          <End Role="Orders" Type="Self.Order" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="OrderStatuses">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Orders">
-              <PropertyRef Name="StatusId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Order_PunktVidachi">
+        <Association Name="FK_Order_PunkVidachi">
           <End Role="PickupPoints" Type="Self.PickupPoint" Multiplicity="1" />
-          <End Role="Orders" Type="Self.Order" Multiplicity="*" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="PickupPoints">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Orders">
+            <Dependent Role="Order">
               <PropertyRef Name="PickupPointsId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_StatusOrder">
+          <End Role="OrderStatuses" Type="Self.OrderStatus" Multiplicity="1" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderStatuses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="StatusId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Order_Users">
           <End Role="Users" Type="Self.User" Multiplicity="1" />
-          <End Role="Orders" Type="Self.Order" Multiplicity="*" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Users">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Orders">
+            <Dependent Role="Order">
               <PropertyRef Name="UserID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ProductsOrders_Order">
-          <End Role="Orders" Type="Self.Order" Multiplicity="1" />
+        <Association Name="FK_OrderProduc_Order">
+          <End Role="Order" Type="Self.Order" Multiplicity="1" />
           <End Role="ProductsOrders" Type="Self.ProductsOrder" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Orders">
+            <Principal Role="Order">
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="ProductsOrders">
@@ -426,31 +426,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Products_CategoryProduct">
-          <End Role="ProductsCategory" Type="Self.ProductsCategory" Multiplicity="1" />
-          <End Role="Products" Type="Self.Product" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ProductsCategory">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Products">
-              <PropertyRef Name="ProductCategoryId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Products_Suppliers">
-          <End Role="Suppliers" Type="Self.Supplier" Multiplicity="1" />
-          <End Role="Products" Type="Self.Product" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Suppliers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Products">
-              <PropertyRef Name="SupplierId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ProductsOrders_Products">
+        <Association Name="FK_OrderProduct_Product">
           <End Role="Products" Type="Self.Product" Multiplicity="1" />
           <End Role="ProductsOrders" Type="Self.ProductsOrder" Multiplicity="*" />
           <ReferentialConstraint>
@@ -459,6 +435,30 @@
             </Principal>
             <Dependent Role="ProductsOrders">
               <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Category">
+          <End Role="ProductsCategory" Type="Self.ProductsCategory" Multiplicity="1" />
+          <End Role="Products" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductsCategory">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Products">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Suppliers">
+          <End Role="Suppliers" Type="Self.Supplier" Multiplicity="1" />
+          <End Role="Products" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Suppliers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Products">
+              <PropertyRef Name="SupplierID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -474,7 +474,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="PunktVidachi1Entities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="PunktVidachi2Entities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Manufactures" EntityType="Self.Manufacture" />
           <EntitySet Name="Orders" EntityType="Self.Order" />
           <EntitySet Name="OrderStatuses" EntityType="Self.OrderStatus" />
@@ -485,37 +485,37 @@
           <EntitySet Name="Roles" EntityType="Self.Role" />
           <EntitySet Name="Suppliers" EntityType="Self.Supplier" />
           <EntitySet Name="Users" EntityType="Self.User" />
-          <AssociationSet Name="FK_Products_Manufactures" Association="Self.FK_Products_Manufactures">
+          <AssociationSet Name="FK_Product_Company" Association="Self.FK_Product_Company">
             <End Role="Manufactures" EntitySet="Manufactures" />
             <End Role="Products" EntitySet="Products" />
           </AssociationSet>
-          <AssociationSet Name="FK_Order_OrderStatus" Association="Self.FK_Order_OrderStatus">
-            <End Role="OrderStatuses" EntitySet="OrderStatuses" />
-            <End Role="Orders" EntitySet="Orders" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Order_PunktVidachi" Association="Self.FK_Order_PunktVidachi">
+          <AssociationSet Name="FK_Order_PunkVidachi" Association="Self.FK_Order_PunkVidachi">
             <End Role="PickupPoints" EntitySet="PickupPoints" />
-            <End Role="Orders" EntitySet="Orders" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_StatusOrder" Association="Self.FK_Order_StatusOrder">
+            <End Role="OrderStatuses" EntitySet="OrderStatuses" />
+            <End Role="Order" EntitySet="Orders" />
           </AssociationSet>
           <AssociationSet Name="FK_Order_Users" Association="Self.FK_Order_Users">
             <End Role="Users" EntitySet="Users" />
-            <End Role="Orders" EntitySet="Orders" />
+            <End Role="Order" EntitySet="Orders" />
           </AssociationSet>
-          <AssociationSet Name="FK_ProductsOrders_Order" Association="Self.FK_ProductsOrders_Order">
-            <End Role="Orders" EntitySet="Orders" />
+          <AssociationSet Name="FK_OrderProduc_Order" Association="Self.FK_OrderProduc_Order">
+            <End Role="Order" EntitySet="Orders" />
             <End Role="ProductsOrders" EntitySet="ProductsOrders" />
           </AssociationSet>
-          <AssociationSet Name="FK_Products_CategoryProduct" Association="Self.FK_Products_CategoryProduct">
+          <AssociationSet Name="FK_OrderProduct_Product" Association="Self.FK_OrderProduct_Product">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="ProductsOrders" EntitySet="ProductsOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_Category" Association="Self.FK_Product_Category">
             <End Role="ProductsCategory" EntitySet="ProductsCategories" />
             <End Role="Products" EntitySet="Products" />
           </AssociationSet>
-          <AssociationSet Name="FK_Products_Suppliers" Association="Self.FK_Products_Suppliers">
+          <AssociationSet Name="FK_Product_Suppliers" Association="Self.FK_Product_Suppliers">
             <End Role="Suppliers" EntitySet="Suppliers" />
             <End Role="Products" EntitySet="Products" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ProductsOrders_Products" Association="Self.FK_ProductsOrders_Products">
-            <End Role="Products" EntitySet="Products" />
-            <End Role="ProductsOrders" EntitySet="ProductsOrders" />
           </AssociationSet>
           <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
             <End Role="Roles" EntitySet="Roles" />
@@ -527,9 +527,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище PunktVidachi1ModelContainer" CdmEntityContainer="PunktVidachi1Entities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище PunktVidachi2ModelContainer" CdmEntityContainer="PunktVidachi2Entities">
           <EntitySetMapping Name="Manufactures">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.Manufacture">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.Manufacture">
               <MappingFragment StoreEntitySet="Manufactures">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -537,8 +537,8 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Orders">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.Order">
-              <MappingFragment StoreEntitySet="Orders">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.Order">
+              <MappingFragment StoreEntitySet="Order">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Articul" ColumnName="Articul" />
                 <ScalarProperty Name="DateOrder" ColumnName="DateOrder" />
@@ -551,7 +551,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderStatuses">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.OrderStatus">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.OrderStatus">
               <MappingFragment StoreEntitySet="OrderStatuses">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="StatusName" ColumnName="StatusName" />
@@ -559,7 +559,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PickupPoints">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.PickupPoint">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.PickupPoint">
               <MappingFragment StoreEntitySet="PickupPoints">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Address" ColumnName="Address" />
@@ -567,16 +567,16 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Products">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.Product">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.Product">
               <MappingFragment StoreEntitySet="Products">
                 <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Articule" ColumnName="Articule" />
+                <ScalarProperty Name="Articul" ColumnName="Articul" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="UnitOfMeasures" ColumnName="UnitOfMeasures" />
                 <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
-                <ScalarProperty Name="ManufactureId" ColumnName="ManufactureId" />
-                <ScalarProperty Name="ProductCategoryId" ColumnName="ProductCategoryId" />
+                <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+                <ScalarProperty Name="ManufactureID" ColumnName="ManufactureID" />
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
                 <ScalarProperty Name="Discount" ColumnName="Discount" />
                 <ScalarProperty Name="Count" ColumnName="Count" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
@@ -585,7 +585,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="ProductsCategories">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.ProductsCategory">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.ProductsCategory">
               <MappingFragment StoreEntitySet="ProductsCategory">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -593,7 +593,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="ProductsOrders">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.ProductsOrder">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.ProductsOrder">
               <MappingFragment StoreEntitySet="ProductsOrders">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="ProductId" ColumnName="ProductId" />
@@ -603,7 +603,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Roles">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.Role">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.Role">
               <MappingFragment StoreEntitySet="Roles">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -611,7 +611,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Suppliers">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.Supplier">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.Supplier">
               <MappingFragment StoreEntitySet="Suppliers">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -619,7 +619,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Users">
-            <EntityTypeMapping TypeName="PunktVidachi1Model.User">
+            <EntityTypeMapping TypeName="PunktVidachi2Model.User">
               <MappingFragment StoreEntitySet="Users">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="RoleId" ColumnName="RoleId" />

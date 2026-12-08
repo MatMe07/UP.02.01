@@ -38,7 +38,7 @@ namespace UP._02._01
             //}
         }
 
-        public bool IsDiscountBig => Count > 0 && Discount > 17;
+        public bool IsDiscountBig => Count > 0 && Discount > 12;
         public bool IsOld => ID != 0;
 
 
@@ -59,7 +59,7 @@ namespace UP._02._01
             {
                 if (IsDiscount)
                 {
-                    _totalPrice = Price - (Price * Discount / 100);
+                    _totalPrice = Price - (Price * Discount / 100m);
                 }
                 return _totalPrice;
             }

@@ -13,10 +13,10 @@ namespace UP._02._01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class PunktVidachi1Entities : DbContext
+    public partial class PunktVidachi2Entities : DbContext
     {
-        public PunktVidachi1Entities()
-            : base("name=PunktVidachi1Entities")
+        public PunktVidachi2Entities()
+            : base("name=PunktVidachi2Entities")
         {
         }
     
