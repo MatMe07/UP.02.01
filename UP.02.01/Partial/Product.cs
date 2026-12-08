@@ -22,14 +22,14 @@ namespace UP._02._01
                     return null;
 
                 BitmapImage bitmap = new BitmapImage();
-                using (var stream = new FileStream(imgPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                {
+                //using (var stream = new FileStream(imgPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                //{
                     bitmap.BeginInit();
                     bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.StreamSource = stream;
+                    bitmap.UriSource = new Uri(imgPath);
                     bitmap.EndInit();
                     
-                }
+                //}
                 bitmap.Freeze();
 
                 return bitmap;
