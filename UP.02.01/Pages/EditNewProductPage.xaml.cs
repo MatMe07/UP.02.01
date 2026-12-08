@@ -121,15 +121,9 @@ namespace UP._02._01.Pages
 
             }
 
-            var encoder = new JpegBitmapEncoder();
-            encoder.Frames.Add(BitmapFrame.Create(CoverPath));
+           
 
-            using (var stream = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None))
-            {
-                encoder.Save(stream);
-            }
-
-            //File.Copy(CoverPath, destPath, true);
+            File.Copy(CoverPath.UriSource.LocalPath, destPath, true);
             //File.Copy(CoverPath, $"{pathDirectory}\\{Product.CoverPath}");
         }
 
@@ -146,13 +140,12 @@ namespace UP._02._01.Pages
                 var filePath = res.FileName;
                 //var fileInfo = new FileInfo(filePath);
                 var bitmap = new BitmapImage();
-                using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                {
+                
                     bitmap.BeginInit();
                     bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.StreamSource = stream;
+                    bitmap.UriSource = new Uri(filePath);
+
                     bitmap.EndInit();
-                }
                 bitmap.Freeze();
                 CoverPath = bitmap;
 
