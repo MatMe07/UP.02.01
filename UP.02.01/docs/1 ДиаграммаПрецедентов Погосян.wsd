@@ -1,0 +1,101 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Гость" as Guest
+actor "Авторизованный пользователь" as AuthUser
+actor "Клиент" as Client
+actor "Менеджер" as Manager
+actor "Администратор" as Admin
+
+rectangle "Информационная система «Пункт выдачи товаров»" {
+  usecase "Просмотреть каталог товаров" as UC_ViewCatalog
+  usecase "Найти и отфильтровать товары" as UC_Search
+  usecase "Войти в систему" as UC_Login
+  usecase "Проверить учетные данные" as UC_CheckCreds
+  usecase "Выйти из системы" as UC_Logout
+  usecase "Просмотреть заказы" as UC_ViewOrders
+  usecase "Управлять товарами" as UC_ManageProducts
+  usecase "Управлять заказами" as UC_ManageOrders
+}
+
+
+AuthUser <|-- Client
+AuthUser <|-- Manager
+Manager <|-- Admin
+
+Guest --> UC_ViewCatalog
+Guest --> UC_Login
+
+AuthUser --> UC_ViewCatalog
+AuthUser --> UC_Logout
+
+Client --> UC_ViewOrders
+
+Manager --> UC_Search
+Manager --> UC_ViewOrders
+
+Admin --> UC_ManageProducts
+Admin --> UC_ManageOrders
+
+UC_Login ..> UC_CheckCreds : <<include>>
+UC_Search ..> UC_ViewCatalog : <<extend>>
+@enduml
+
+
+' @startuml
+' left to right direction
+' skinparam packageStyle rectangle
+' skinparam shadowing false
+
+' actor "Гость" as Guest
+' actor "Авторизованный пользователь" as AuthUser
+' actor "Клиент" as Client
+' actor "Менеджер" as Manager
+' actor "Администратор" as Admin
+
+' rectangle "Информационная система «Пункт выдачи товаров»" {
+'   usecase "Просмотреть каталог товаров" as UC_ViewCatalog
+'   usecase "Войти в систему" as UC_Login
+'   usecase "Проверить учетные данные" as UC_CheckCreds
+'   usecase "Выйти из системы" as UC_Logout
+'   usecase "Найти, отсортировать и\nотфильтровать товары" as UC_Search
+'   usecase "Просмотреть заказы" as UC_ViewOrders
+'   usecase "Управлять товарами" as UC_ManageProducts
+'   usecase "Управлять заказами" as UC_ManageOrders
+'   usecase "Добавить товар" as UC_AddProduct
+'   usecase "Редактировать товар" as UC_EditProduct
+'   usecase "Удалить товар" as UC_DeleteProduct
+'   usecase "Добавить заказ" as UC_AddOrder
+'   usecase "Редактировать заказ" as UC_EditOrder
+'   usecase "Удалить заказ" as UC_DeleteOrder
+' }
+
+' AuthUser <|-- Client
+' AuthUser <|-- Manager
+' Manager <|-- Admin
+
+' Guest -- UC_ViewCatalog
+' Guest -- UC_Login
+
+' AuthUser -- UC_ViewCatalog
+' AuthUser -- UC_Logout
+
+' ' Manager -- UC_Search
+' Manager -- UC_ViewOrders
+
+' Admin -- UC_ManageProducts
+' Admin -- UC_ManageOrders
+
+' UC_Login ..> UC_CheckCreds : <<include>>
+' UC_Search ..> UC_ViewCatalog : <<extend>>
+
+' UC_AddProduct --|> UC_ManageProducts
+' UC_EditProduct --|> UC_ManageProducts
+' UC_DeleteProduct --|> UC_ManageProducts
+
+' UC_AddOrder --|> UC_ManageOrders
+' UC_EditOrder --|> UC_ManageOrders
+' UC_DeleteOrder --|> UC_ManageOrders
+' @enduml

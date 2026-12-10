@@ -123,7 +123,7 @@
                             <Style TargetType="Grid">
                                 <Style.Triggers >
                                     <DataTrigger Binding="{Binding IsDiscountBig}" Value="True">
-                                        <Setter Property="Background" Value="{DynamicResource accentVnim}"/>
+                                        <Setter Property="Background" Value="#483D8B"/>
                                         <!--<Setter Property="Foreground" Value="White"/>-->
 
                                     </DataTrigger>

@@ -137,7 +137,7 @@ namespace UP._02._01.Pages
                 if (isNew)
                 {
                     Order.ClientId = UserData.User.ID;
-                    Order.CodeOptaining = Core.context.Orders.OrderByDescending(o => o.CodeOptaining).FirstOrDefault().CodeOptaining + 1;
+                    Order.CodeOptaining = (Core.context.Orders.OrderByDescending(o => o.CodeOptaining).FirstOrDefault()?.CodeOptaining ?? 0) + 1;
                 }
                 Core.context.Orders.AddOrUpdate(Order);
                 Core.context.SaveChanges();

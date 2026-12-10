@@ -51,7 +51,7 @@ namespace UP._02._01.Pages
 
         private void ListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if (UserData.User?.RoleId == 2) return;
+            if (!UserData.User.IsAdmin) return;
             Order order = (sender as ListBox).SelectedItem as Order;
 
             var page = new EditNewOrderPage(order);

@@ -52,7 +52,7 @@ namespace UP._02._01
             }
         }
         public bool IsProd => Count > 0;
-        private decimal _totalPrice;
+        private decimal _totalPrice = Prise;
 
         public decimal totalPrice {
             get
