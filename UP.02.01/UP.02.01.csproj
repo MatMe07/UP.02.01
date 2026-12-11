@@ -219,6 +219,14 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="docs\Блок-Схема.drawio" />
+    <None Include="docs\Блок-Схема.pdf" />
+    <None Include="docs\ДиаграммаПрецедентов Погосян.drawio" />
+    <None Include="docs\ДиаграммаПрецедентов Погосян.pdf" />
+    <Content Include="docs\Отчет.docx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="docs\Тестовые_сценарии.docx" />
     <None Include="Model.edmx.diagram">
       <DependentUpon>Model.edmx</DependentUpon>
     </None>
@@ -285,9 +293,7 @@
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="docs\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="images\5.JPG">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
