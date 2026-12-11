@@ -253,8 +253,6 @@ namespace UP._02._01.Pages
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-
-            
             //if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
             
                 Product.CoverPath = origProduct.CoverPath;
