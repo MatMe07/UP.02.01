@@ -44,7 +44,7 @@
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Articule" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Articule" Type="nvarchar" MaxLength="200" />
           <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
           <Property Name="UnitOfMeasures" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Prise" Type="decimal" Precision="10" Scale="2" Nullable="false" />
@@ -304,7 +304,7 @@
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Articule" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Articule" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="UnitOfMeasures" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Prise" Type="Decimal" Precision="10" Scale="2" Nullable="false" />

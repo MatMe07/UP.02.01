@@ -226,6 +226,7 @@
     <None Include="docs\ДиаграммаПрецедентов Погосян.pdf" />
     <None Include="docs\Отчет.docx" />
     <None Include="docs\Тестовые_сценарии.docx" />
+    <None Include="docs\Тестовые_сценарии.pdf" />
     <None Include="Model.edmx.diagram">
       <DependentUpon>Model.edmx</DependentUpon>
     </None>
