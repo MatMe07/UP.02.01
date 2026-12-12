@@ -169,6 +169,9 @@ namespace UP._02._01.Pages
                 catch (Exception)
                 {
                     MessageBoxHelper.MessError("Продукт не удален");
+                    Product.Manufacture = origProduct.Manufacture;
+                    Product.ProductsCategory = origProduct.ProductsCategory;
+                    Product.Supplier = origProduct.Supplier;
                     NavigateBack();
                     return;
                 }
