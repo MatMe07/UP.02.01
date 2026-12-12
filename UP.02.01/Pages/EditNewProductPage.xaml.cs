@@ -110,7 +110,7 @@ namespace UP._02._01.Pages
 
 
 
-            if ( !string.Equals(origProduct.CoverPath, "picture.png") )
+            if (!isNew && !string.Equals(origProduct.CoverPath, "picture.png") )
             {
                 string oldImgPath = Path.Combine(targetDir, origProduct.CoverPath);
                 if (File.Exists(oldImgPath) && !File.Equals(destPath, oldImgPath))
