@@ -24,4 +24,4 @@
 
 ## Структура решения
 
-![](images/image.jpg)
+![](UP.02.01/images/image.jpg)
