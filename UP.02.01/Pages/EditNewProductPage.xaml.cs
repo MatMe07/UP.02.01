@@ -248,6 +248,7 @@ namespace UP._02._01.Pages
                 ManufacturerId = product.ManufacturerId,
                 ProductCategoryId = product.ProductCategoryId,
                 Discount = product.Discount,
+                Count = product.Count,
                 CoverPath = product.CoverPath
             };
             return origProd;
