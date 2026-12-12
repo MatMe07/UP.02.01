@@ -36,8 +36,9 @@
                             <RowDefinition />
                         </Grid.RowDefinitions>
                         <TextBlock Text="{Binding Articul}" Grid.Row="0"/>
-                        <TextBlock Text="{Binding CodeOptaining}" Grid.Row="1"/>
-                        <TextBlock Text="{Binding PickupPoint.Address}" Grid.Row="2"/>
+                            <TextBlock Text="{Binding OrderStatus.StatusName}" Grid.Row="1"/>
+
+                            <TextBlock Text="{Binding PickupPoint.Address}" Grid.Row="2"/>
                         <TextBlock Text="{Binding DateOrder, StringFormat='\{0:f}'}" Grid.Row="3"/>
 
                             <Border Grid.RowSpan="4" Grid.Column="1" BorderThickness="1" BorderBrush="Black" Padding="10">
