@@ -259,6 +259,9 @@
     <Content Include="images\icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="images\image.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="images\JVL42J.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
