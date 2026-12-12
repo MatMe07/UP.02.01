@@ -166,6 +166,11 @@ namespace UP._02._01.Pages
             var result = MessageBoxHelper.MessQuestion("Вы действительно хотите удалить продукт?");
             if (result)
             {
+                if(Core.context.ProductsOrders.Any(d=>d.ProductId == Product.ID))
+                {
+                    MessageBoxHelper.MessError("Продукт не удален");
+                    return;
+                }
                 //Product.IsActive = false;
                 try
                 {
@@ -174,11 +179,8 @@ namespace UP._02._01.Pages
                 }
                 catch (Exception)
                 {
-                    MessageBoxHelper.MessError("Продукт не удален");
-                    Product.Manufacturer = origProduct.Manufacturer;
-                    Product.ProductsCategory = origProduct.ProductsCategory;
-                    Product.Supplier = origProduct.Supplier;
-                    NavigateBack();
+                    MessageBoxHelper.MessError("ER:Продукт не удален");
+
                     return;
                 }
                 MessageBoxHelper.MessInformation("Продукт успешно удален");
@@ -210,7 +212,8 @@ namespace UP._02._01.Pages
             }
             try
             {
-                Core.context.Products.AddOrUpdate(Product);
+                if (isNew)
+                    Core.context.Products.Add(Product);
                 Core.context.SaveChanges();
                 if (Product.CoverPath != origProduct.CoverPath)
                     SaveImg();
@@ -238,14 +241,13 @@ namespace UP._02._01.Pages
             var origProd = new Product
             {
                 Name = product.Name,
+                Deskription = product.Deskription,
                 UnitOfMeasures = product.UnitOfMeasures,
                 Prise = product.Prise,
-                Supplier = product.Supplier,
-                Manufacturer = product.Manufacturer,
-                ProductsCategory = product.ProductsCategory,
+                SupplierId = product.SupplierId,
+                ManufacturerId = product.ManufacturerId,
+                ProductCategoryId = product.ProductCategoryId,
                 Discount = product.Discount,
-                Count = product.Count,
-                Deskription = product.Deskription,
                 CoverPath = product.CoverPath
             };
             return origProd;
@@ -259,9 +261,9 @@ namespace UP._02._01.Pages
                 Product.Name = origProduct.Name;
                 Product.UnitOfMeasures = origProduct.UnitOfMeasures;
                 Product.Prise = origProduct.Prise;
-                Product.Supplier = origProduct.Supplier;
-                Product.Manufacturer = origProduct.Manufacturer;
-                Product.ProductsCategory = origProduct.ProductsCategory;
+                Product.SupplierId = origProduct.SupplierId;
+                Product.ManufacturerId = origProduct.ManufacturerId;
+                Product.ProductCategoryId = origProduct.ProductCategoryId;
                 Product.Discount = origProduct.Discount;
                 Product.Count = origProduct.Count;
                 Product.Deskription = origProduct.Deskription;
