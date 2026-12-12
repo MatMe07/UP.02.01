@@ -160,6 +160,11 @@ namespace UP._02._01.Pages
             var result = MessageBoxHelper.MessQuestion("Вы действительно хотите удалить продукт?");
             if (result)
             {
+                if (Core.context.ProductsOrders.Any(d => d.ProductId == Product.ID))
+                {
+                    MessageBoxHelper.MessError("Продукт не удален");
+                    return;
+                }
                 //Product.IsActive = false;
                 try
                 {
@@ -168,11 +173,8 @@ namespace UP._02._01.Pages
                 }
                 catch (Exception)
                 {
-                    MessageBoxHelper.MessError("Продукт не удален");
-                    Product.Manufacture = origProduct.Manufacture;
-                    Product.ProductsCategory = origProduct.ProductsCategory;
-                    Product.Supplier = origProduct.Supplier;
-                    NavigateBack();
+                    MessageBoxHelper.MessError("ER:Продукт не удален");
+
                     return;
                 }
                 MessageBoxHelper.MessInformation("Продукт успешно удален");
@@ -204,9 +206,10 @@ namespace UP._02._01.Pages
             }
             try
             {
-                Core.context.Products.AddOrUpdate(Product);
+                if (isNew)
+                    Core.context.Products.Add(Product);
                 Core.context.SaveChanges();
-                if (Product.CoverPath != origProduct?.CoverPath)
+                if (Product.CoverPath != origProduct.CoverPath)
                     SaveImg();
             }
             catch (Exception ex)
@@ -229,36 +232,40 @@ namespace UP._02._01.Pages
         }
         public Product Clone(Product product)
         {
-            var origProd = new Product();
-            origProd.Name = product.Name;
-            origProd.UnitOfMeasures = product.UnitOfMeasures;
-            origProd.Price = product.Price;
-            origProd.Supplier = product.Supplier;
-            origProd.Manufacture = product.Manufacture;
-            origProd.ProductsCategory = product.ProductsCategory;
-            origProd.Discount = product.Discount;
-            origProd.Count = product.Count;
-            origProd.Description = product.Description;
-            origProd.CoverPath = product.CoverPath;
+            var origProd = new Product
+            {
+                Name = product.Name,
+                Description = product.Description,
+                UnitOfMeasures = product.UnitOfMeasures,
+                Price = product.Price,
+                SupplierID = product.SupplierID,
+                ManufactureID = product.ManufactureID,
+                CategoryID = product.CategoryID,
+                Discount = product.Discount,
+                Count = product.Count,
+                CoverPath = product.CoverPath
+            };
             return origProd;
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            //if (MessageBoxHelper.MessQuestion("Есть несохраненные изменения.\n\nВы действительно хотите выйти?"))
 
             Product.CoverPath = origProduct.CoverPath;
             Product.Name = origProduct.Name;
             Product.UnitOfMeasures = origProduct.UnitOfMeasures;
             Product.Price = origProduct.Price;
-            Product.Supplier = origProduct.Supplier;
-            Product.Manufacture = origProduct.Manufacture;
-            Product.ProductsCategory = origProduct.ProductsCategory;
+            Product.SupplierID = origProduct.SupplierID;
+            Product.ManufactureID = origProduct.ManufactureID;
+            Product.CategoryID = origProduct.CategoryID;
             Product.Discount = origProduct.Discount;
             Product.Count = origProduct.Count;
             Product.Description = origProduct.Description;
             Product.CoverPath = origProduct.CoverPath;
             NavigateBack();
             return;
+            //}
 
             //this.Close();
         }
